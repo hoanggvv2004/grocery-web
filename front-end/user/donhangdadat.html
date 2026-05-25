@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>H Market</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .header {
+            width:100%;
+            height: 100px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background-color: #ec211f;
+            padding: 0px 10px;
+            color: white;
+            display: flex;
+            z-index: 1000; 
+        }
+
+        .container {
+            max-width: 1300px; 
+            margin: 0 auto; 
+            width: 100%; 
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background: white;
+            border-radius: 10px;
+            padding: 5px 5px;
+            width: 30%;
+            height: 50px;
+        }
+
+        .search-bar input {
+            border: none;
+            outline: none;
+            width: 325px;
+            padding: 5px;
+        }    
+        button {
+            width: 50px;
+            padding: 1px;
+            background-color: #ec211f;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .cart, .auth-links { 
+            display: flex;
+            align-items: center;
+        }
+
+        .cart a {
+            color: white; 
+            text-decoration: none; 
+        }
+
+        .cart img {
+            width: 60px;
+            height: 60px;
+            margin-right: 5px;
+        }
+
+        .auth-links a {
+            color: white;
+            margin: 20px;
+        }
+        .frame {
+            width: 100%;
+            height:30px;
+            background-color: #f1f0f1;
+            position: fixed; 
+            top: 100px; 
+            left: 0;
+            z-index: 999;
+            padding: 6px;
+            border-bottom: 2px solid gray;
+        }
+        .frame a{
+            text-decoration: none;
+            max-width: 1300px;
+            color: black;
+            font-weight: bold;
+            margin: 0 auto; 
+            width: 100%; 
+            display: flex;
+            justify-content: space-between;
+        }
+        .home {
+            background-color: #f7f7f7;
+            max-width: 1300px; 
+            margin: 0 auto;
+            margin-top: 140px; 
+        }
+
+        .home-container {
+            background: white;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            min-height: 75vh;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: center;
+        }
+
+        th {
+            background-color: #ec211f;
+            color: white;
+        }
+
+        td.completed {
+            color: green;
+            font-weight: bold;
+        }
+
+        td.pending {
+            color: orange;
+            font-weight: bold;
+        }
+
+        td.canceled {
+            color: red;
+            font-weight: bold;
+        }
+
+        tbody tr:hover {
+            background-color: #f1f1f1;
+            border: 2px solid #ec211f;
+        }
+        .btn {
+            padding: 8px 12px;
+            color: #ec211f;
+            border: none;
+            cursor: pointer;
+            background-color: white;
+            border: 1px solid #ec211f;
+            border-radius: 4px;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background-color: #ec211f;
+            color: white;
+        }
+        .footer {
+            width: 100%;
+
+            border-top: 2px solid red;
+            background-color: white;
+        }
+
+        .footer-top{
+            margin: 0 auto;
+            max-width: 1300px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap:100px;
+        }
+
+        .footer-top img {
+            max-height: 50px; 
+            margin-right: 10px;
+        }
+
+        .footer-top p {
+            color: brown;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        .footer-top-frame{
+            display:flex;
+            gap: 10px;
+            justify-content: space-between;
+            align-items: center;    
+        }
+        
+        .footer-bottom {
+            padding: 20px 60px;
+            background-color: #d63b2a;
+            color: white;
+        }
+
+        .footer-info h3 {
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .footer-info p {
+            margin: 5px 0;
+        }
+
+        .footer-contact {
+            text-align: center;
+        }
+
+        .social-icons img {
+            width: 50px;
+            height: 50px;
+            margin: 5px;
+            cursor: pointer;
+        }
+
+        .footer-container{
+            max-width: 1300px;
+            width: 100%;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo"> 
+                <a href="trangchu.html">
+                    <img src="/data/logo/logotrangchu.png" alt="LogoTrangChu"  width="100" height="100">
+                </a>
+            </div>
+            <div class="search-bar">
+                <input type="text" placeholder="Tìm kiếm">
+                <button class="close-btn">
+                    <img src="/data/logo/sreach-logo.png" alt="SreachLogo" width="35" height="35">
+                </button>
+            </div>
+            <div class="cart">
+                <a href="giohang.html">
+                    <img src="/data/logo/cart.png" alt="Giỏ hàng">
+                </a>
+                <a href="giohang.html">Giỏ Hàng</a>
+            </div>
+            <div class="auth-links">
+                <a href="dangnhap.html">Đăng nhập</a> | <a href="dangki.html">Đăng ký</a>
+            </div>
+        </div>
+    </header>
+    <div class="frame">
+        <a href="javascript:void(0)" onclick="toggleMenu()">Danh mục sản phẩm</a>
+    </div>
+    <div class="home">
+        <div class="home-container">
+            <h2>Danh Sách Hóa Đơn Đã Mua</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Mã Hóa Đơn</th>
+                        <th>Ngày Mua</th>
+                        <th>Tổng Tiền</th>
+                        <th>Trạng Thái</th>
+                        <th>Chi Tiết</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr onclick="viewInvoice('HD001')">
+                        <td>HD001</td>
+                        <td>15/03/2025</td>
+                        <td>47.600đ</td>
+                        <td class="completed">Hoàn Thành</td>
+                        <td><button class="btn">Xem</button></td>
+                    </tr>
+                    <tr onclick="viewInvoice('HD002')">
+                        <td>HD002</td>
+                        <td>10/03/2025</td>
+                        <td>1,200,000đ</td>
+                        <td class="pending">Đang Xử Lý</td>
+                        <td><button class="btn">Xem</button></td>
+                    </tr>
+                    <tr onclick="viewInvoice('HD003')">
+                        <td>HD003</td>
+                        <td>05/03/2025</td>
+                        <td>3,000,000đ</td>
+                        <td class="canceled">Đã Hủy</td>
+                        <td><button class="btn">Xem</button></td>
+                    </tr>
+            </table>
+        </div>
+    </div>
+    <footer class="footer">
+        <div class="footer-top">
+            <div class="footer-top-frame">
+                <img src="/data/logo/free_shipping.png" alt="Free Shipping">
+                <p>Miễn phí giao hàng trong phạm vi 2km<br>Giao hàng siêu tốc</p>
+            </div>
+           <div class="footer-top-frame">
+                <img src="/data/logo/hang-chat-luong.png" alt="100% Chính Hãng">
+                <p>Hàng đảm bảo chính hãng</p>
+           </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-container">
+                <div class="footer-info">
+                    <h3>H Market</h3>
+                    <p>Địa chỉ: Xóm Cuốn Cờ, Xã Khôi Kỳ, Huyện Đại Từ, Tỉnh Thái Nguyên</p>
+                    <p>Số điện thoại: 0926858529</p>
+                    <p>Email: hoanggvv2004@gmail.com</p>
+                </div>
+                <div class="footer-contact">
+                    <p>Liên hệ với chúng tôi</p>
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/hwangvis.204" target="_blank">
+                            <img src="/data/logo/Facebook_Logo.png" alt="Facebook">
+                        </a>
+                        <a href="https://zalo.me/0926858529" target="_blank">
+                            <img src="/data/logo/zalo-icon.png" alt="Zalo">
+                        </a> 
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>

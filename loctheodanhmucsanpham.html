@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>H Market</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        
+        .header {
+            width:100%;
+            height: 100px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background-color: #ec211f;
+            padding: 0px 10px;
+            color: white;
+            display: flex;
+            z-index: 1000; 
+        }
+
+        body {
+            background-color: #f7f7f7;
+            margin: 0; 
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1300px; 
+            margin: 0 auto; 
+            width: 100%; 
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background: white;
+            border-radius: 10px;
+            padding: 5px 5px;
+            width: 30%;
+            height: 50px;
+        }
+
+        .search-bar input {
+            border: none;
+            outline: none;
+            width: 325px;
+            padding: 5px;
+        }    
+        button {
+            width: 50px;
+            padding: 1px;
+            background-color: #ec211f;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .cart, .auth-links { 
+            display: flex;
+            align-items: center;
+        }
+
+        .cart a {
+            color: white; 
+            text-decoration: none; 
+        }
+
+        .cart img {
+            width: 60px;
+            height: 60px;
+            margin-right: 5px;
+        }
+
+        .auth-links a {
+            color: white;
+            margin: 20px;
+        }
+        .frame {
+            width: 100%;
+            height:30px;
+            background-color: #f1f0f1;
+            position: fixed; 
+            top: 100px; 
+            left: 0;
+            z-index: 999;
+            padding: 6px;
+            border-bottom: 2px solid gray;
+        }
+        .frame a{
+            text-decoration: none;
+            max-width: 1300px;
+            color: black;
+            font-weight: bold;
+            margin: 0 auto; 
+            width: 100%; 
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .menu-main {
+            max-width: 1300px;
+            margin: 0 auto;
+            top: 136px;
+            left: 0;
+            list-style: none;
+            display: none; 
+            align-items: flex-start;
+            z-index: 998; 
+
+        }
+
+        .menu-wrapper {
+            display: flex; /* Đảm bảo menu chính và submenu hiển thị ngang hàng */
+        }
+        .menu-container{
+            width:350px;
+            background: white;
+            box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+            border: 1px solid #ddd;
+        }
+
+        .menu-main li {
+            border-bottom: 1px solid #ddd;
+            max-width: 1300px;
+            margin: 0 auto;
+            display: block;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .menu-main li a {
+            display: block;
+            padding: 10px;
+            text-decoration: none;
+            color: black;
+            cursor: pointer;
+        }
+
+        .menu-main li a:hover {
+            background: #ec211f;
+            color: white;
+        }
+
+        .submenu {
+            display: none;
+            width: 250px;
+            border: 1px solid #ddd;
+            background: white;
+            list-style: none;
+            margin-left: 20px;
+        }
+        .submenu li {
+            border-bottom: 1px solid #ddd;
+            cursor: pointer;
+        }
+        .submenu li a {
+            padding: 10px;
+            text-decoration: none;
+            display: block;
+        }
+
+        .submenu li a:hover {
+            background: #ec211f;
+            color: white;
+        }
+
+        .home {
+            background-color: #f7f7f7;
+            max-width: 1300px; 
+            margin: 0 auto; 
+            margin-top: 130px;
+        }
+
+        .wrapper{
+            display: flex;
+        }
+
+        .sidebar {
+            width: 200px;
+            height: 100%;
+            background-color: white;
+            padding: 10px;
+        }
+
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .sidebar li {
+            padding: 10px;
+            cursor: pointer;
+        }
+
+        .sidebar .active {
+            background-color: #ff5722;
+            color: white;
+        }
+
+        .content {
+            flex: 1;
+            padding: 10px;
+        }
+
+    </style>
+    <script>
+        function toggleMenu() {
+            var menu = document.getElementById("menu");
+            if (menu.style.display === "block") {
+                menu.style.display = "none";
+            } else {
+                menu.style.display = "block";
+            }
+        }
+    
+        // Ẩn menu khi click ra ngoài
+        document.addEventListener("click", function(event) {
+            var menu = document.getElementById("menu");
+            var frame = document.querySelector(".frame");
+    
+            if (!menu.contains(event.target) && !frame.contains(event.target)) {
+                menu.style.display = "none";
+            }
+        });
+
+        function showSubMenu(id) {
+            // Ẩn tất cả menu con trước khi hiển thị menu con mới
+            var submenus = document.querySelectorAll('.submenu');
+            submenus.forEach(menu => menu.style.display = 'none');
+
+            // Hiển thị menu con tương ứng
+            var submenu = document.getElementById(id);
+            if (submenu) {
+                submenu.style.display = 'block';
+            }
+        }
+
+        function hideSubMenu() {
+                var submenus = document.querySelectorAll('.submenu');
+                submenus.forEach(menu => menu.style.display = 'none');
+        }
+    </script>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo"> 
+                <a href="trangchu.html">
+                    <img src="/data/logo/logotrangchu.png" alt="LogoTrangChu"  width="100" height="100">
+                </a>
+            </div>
+            <div class="search-bar">
+                <input type="text" placeholder="Tìm kiếm">
+                <button class="close-btn">
+                    <img src="/data/logo/sreach-logo.png" alt="SreachLogo" width="35" height="35">
+                </button>
+            </div>
+            <div class="cart">
+                <a href="#">
+                    <img src="/data/logo/cart.png" alt="Giỏ hàng">
+                </a>
+                <a href="#">Giỏ Hàng</a>
+            </div>
+            <div class="auth-links">
+                <a href="dangnhap.html">Đăng nhập</a> | <a href="dangki.html">Đăng ký</a>
+            </div>
+        </div>
+    </header>
+    <div class="frame">
+        <a href="javascript:void(0)" onclick="toggleMenu()">Danh mục sản phẩm</a>
+        <div class="menu-main" id="menu">
+            <div class="menu-wrapper">
+                <div class="menu-container">
+                    <li><a href="#" onclick="hideSubMenu(); return false;">Trứng - Đậu Hũ</a></li>
+                    <li><a href="#" onclick="showSubMenu('submenu-milk'); return false;">Sữa</a></li>
+                    <li><a href="#" onclick="showSubMenu('submenu-fruit'); return false;">Rau - Củ - Quả</a></li>
+                    <li><a href="#" onclick="showSubMenu('submenu-wash'); return false;">Nước Giặt, Tẩy Rửa</a></li>
+                    <li><a href="#" onclick="showSubMenu('submenu-personalCare'); return false;">Đồ Chăm Sóc Cá Nhân</a></li>
+                    <li><a href="#" onclick="showSubMenu('submenu-meat'); return false;">Thịt</a></li>
+                    <li><a href="#" onclick="showSubMenu('submenu-drink'); return false;">Đồ Uống</a></li>
+                    <li><a href="#" onclick="showSubMenu('submenu-fastFood'); return false;">Thực Phẩm Ăn Liền</a></li>
+                    <li><a href="#" onclick="showSubMenu('submenu-dryFood'); return false;">Thực Phẩm Khô</a></li>
+                    <li><a href="#" onclick="showSubMenu('submenu-giaVi'); return false;">Gia Vị</a></li>
+                    <li><a href="#" onclick="showSubMenu('submenu-houseItems'); return false;">Đồ Gia Dụng</a></li>
+                    <li><a href="#" onclick="showSubMenu('submenu-houseItems'); return false;">Chăm Sóc Bé</a></li>
+                    <li><a href="#" onclick="hideSubMenu(); return false;">Đồ Chơi</a></li>
+                </div>   
+                <div class="submenu" id="submenu-milk">
+                    <li><a href="#">Sữa Tươi</a></li>
+                    <li><a href="#">Sữa Hạt - Sữa Đậu</a></li>
+                    <li><a href="#">Sữa Bột</a></li>
+                </div>
+                <div class="submenu" id="submenu-fruit">
+                    <li><a href="#">Rau Lá</a></li>
+                    <li><a href="#">Củ</a></li>
+                    <li><a href="#">Quả</a></li>
+                </div>
+                <div class="submenu" id="submenu-wash">
+                    <li><a href="#">Nước Giặt</a></li>
+                    <li><a href="#">Nước Xả</a></li>
+                    <li><a href="#">Nước Rửa Chén</a></li>
+                    <li><a href="#">Bình Xịt Côn Trùng</a></li>
+                    <li><a href="#">Nước Lau Sàn - Lau Kính</a></li>
+                    <li><a href="#">Nước Tẩy Rửa</a></li>
+                </div>
+                <div class="submenu" id="submenu-personalCare">
+                    <li><a href="#">Chăm Sóc Răng Miệng</a></li>
+                    <li><a href="#">Chăm Sóc Da</a></li>
+                    <li><a href="#">Chăm Sóc Phụ Nữ</a></li>
+                    <li><a href="#">Khăn Giấy, Khăn Ướt</a></li>
+                    <li><a href="#">Chăm Sóc Cá Nhân KhácKhác</a></li>
+                </div>
+                <div class="submenu" id="submenu-meat">
+                    <li><a href="#">Thịt</a></li>
+                    <li><a href="#">Hải Sản</a></li>
+                </div>
+                <div class="submenu" id="submenu-drink">
+                    <li><a href="#">Đồ Uống Có Cồn</a></li>
+                    <li><a href="#">Nước Ngọt</a></li>
+                    <li><a href="#">Nước Lọc Các Loại</a></li>
+                    <li><a href="#">Cà Phê</a></li>
+                </div>
+                <div class="submenu" id="submenu-fastFood">
+                    <li><a href="#">Mì</a></li>
+                    <li><a href="#">Miến</a></li>
+                    <li><a href="#">Cháo</a></li>
+                    <li><a href="#">Phở</a></li>
+                    <li><a href="#">Bún</a></li>
+                </div>
+                <div class="submenu" id="submenu-dryFood">
+                    <li><a href="#">Gạo</a></li>
+                    <li><a href="#">Ngũ Cốc</a></li>
+                    <li><a href="#">Thực Phẩm Đóng Hộp</a></li>
+                    <li><a href="#">Bột Các Loại</a></li>
+                </div>
+                <div class="submenu" id="submenu-giaVi">
+                    <li><a href="#">Dầu Ăn</a></li>
+                    <li><a href="#">Nước Mắm</a></li>
+                    <li><a href="#">Nước Tương</a></li>
+                    <li><a href="#">Đường</a></li>
+                    <li><a href="#">Hạt Nêm</a></li>
+                    <li><a href="#">Các Gia Vị Khác</a></li>
+                </div>
+                <div class="submenu" id="submenu-houseItems">
+                    <li><a href="#">Đồ Dùng Phòng Ngủ</a></li>
+                    <li><a href="#">Đồ Dùng Nhà Bếp</a></li>
+                    <li><a href="#">Đồ Dùng Trong Nhà</a></li>
+                    <li><a href="#">Dụng Cụ Sửa Chữa</a></li>
+                    <li><a href="#">Thiết Bị Dùng Điện Trong Nhà</a></li>
+                </div>
+                <div class="submenu" id="submenu-babyCare">
+                    <li><a href="#">Sữa Bột - Sữa Dinh Dưỡng</a></li>
+                    <li><a href="#">Tã - Bỉm</a></li>
+                    <li><a href="#">Sữa Tắm, Gội Cho Bé</a></li>
+                    <li><a href="#">Chăm Sóc Cá Nhân Cho Bé</a></li>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="home">
+        <div class="wrapper">
+            <div class="sidebar">
+                <div>
+                    <li><a href="#">Dụng Cụ Sửa Chữa</a></li>
+                </div>
+            </div>
+            <div class="content">
+                <div class="products">
+                    <b> day la san pham</b>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>

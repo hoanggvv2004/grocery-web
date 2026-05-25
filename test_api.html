@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test API - Bình luận sản phẩm</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .test-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        .test-section h3 {
+            color: #ec211f;
+            margin-top: 0;
+        }
+        button {
+            background-color: #ec211f;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background-color: #d41b1b;
+        }
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin: 10px 0;
+            resize: vertical;
+        }
+        .result {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 10px;
+            white-space: pre-wrap;
+            font-family: monospace;
+        }
+        .success {
+            color: green;
+        }
+        .error {
+            color: red;
+        }
+        .comment-item {
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            background-color: #ffffff;
+        }
+        .comment-author {
+            font-weight: bold;
+            color: #ec211f;
+        }
+        .comment-date {
+            color: #666;
+            font-size: 12px;
+            font-style: italic;
+        }
+        .comment-text {
+            margin-top: 8px;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Test API - Bình luận sản phẩm</h1>
+        
+        <div class="test-section">
+            <h3>1. Lấy thông tin user hiện tại</h3>
+            <button onclick="getCurrentUser()">Lấy thông tin user</button>
+            <div id="current-user-result" class="result"></div>
+        </div>
+
+        <div class="test-section">
+            <h3>2. Lấy danh sách bình luận của sản phẩm</h3>
+            <input type="number" id="product-id" placeholder="Nhập ID sản phẩm" value="1" style="padding: 8px; margin-right: 10px;">
+            <button onclick="getProductReviews()">Lấy bình luận</button>
+            <div id="reviews-result" class="result"></div>
+        </div>
+
+        <div class="test-section">
+            <h3>3. Thêm bình luận mới</h3>
+            <textarea id="new-comment" placeholder="Nhập nội dung bình luận..." rows="4"></textarea>
+            <button onclick="addReview()">Gửi bình luận</button>
+            <div id="add-review-result" class="result"></div>
+        </div>
+
+        <div class="test-section">
+            <h3>4. Xóa bình luận</h3>
+            <input type="number" id="review-id" placeholder="Nhập ID bình luận cần xóa" style="padding: 8px; margin-right: 10px;">
+            <button onclick="deleteReview()">Xóa bình luận</button>
+            <div id="delete-review-result" class="result"></div>
+        </div>
+    </div>
+
+    <script>
+        function getCurrentUser() {
+            $.ajax({
+                url: '/api/user/current',
+                method: 'GET',
+                success: function(user) {
+                    $('#current-user-result').html(`
+                        <div class="success">✓ Thành công!</div>
+                        <div>User ID: ${user.userID}</div>
+                        <div>Username: ${user.username}</div>
+                        <div>Fullname: ${user.fullname}</div>
+                        <div>Role: ${user.role}</div>
+                    `);
+                },
+                error: function(xhr) {
+                    $('#current-user-result').html(`
+                        <div class="error">✗ Lỗi: ${xhr.status} - ${xhr.statusText}</div>
+                        <div>Response: ${xhr.responseText}</div>
+                    `);
+                }
+            });
+        }
+
+        function getProductReviews() {
+            const productId = $('#product-id').val();
+            $.ajax({
+                url: `/api/reviews/product/${productId}`,
+                method: 'GET',
+                success: function(reviews) {
+                    let html = `<div class="success">✓ Thành công! Tìm thấy ${reviews.length} bình luận</div>`;
+                    
+                    if (reviews.length === 0) {
+                        html += '<div>Chưa có bình luận nào cho sản phẩm này.</div>';
+                    } else {
+                        reviews.forEach(function(review) {
+                            const formattedDate = review.reviewDate ? new Date(review.reviewDate).toLocaleString('vi-VN') : '';
+                            html += `
+                                <div class="comment-item">
+                                    <div>
+                                        <span class="comment-author">${review.reviewerName || 'Ẩn danh'}</span>
+                                        <span class="comment-date"> - ${formattedDate}</span>
+                                    </div>
+                                    <div class="comment-text">${review.reviewText}</div>
+                                </div>
+                            `;
+                        });
+                    }
+                    
+                    $('#reviews-result').html(html);
+                },
+                error: function(xhr) {
+                    $('#reviews-result').html(`
+                        <div class="error">✗ Lỗi: ${xhr.status} - ${xhr.statusText}</div>
+                        <div>Response: ${xhr.responseText}</div>
+                    `);
+                }
+            });
+        }
+
+        function addReview() {
+            const productId = $('#product-id').val();
+            const commentText = $('#new-comment').val().trim();
+            
+            if (!commentText) {
+                $('#add-review-result').html('<div class="error">✗ Vui lòng nhập nội dung bình luận!</div>');
+                return;
+            }
+
+            $.ajax({
+                url: `/api/reviews/${productId}`,
+                method: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify({ reviewText: commentText }),
+                success: function(response) {
+                    $('#add-review-result').html(`
+                        <div class="success">✓ Thành công!</div>
+                        <div>Response: ${response}</div>
+                    `);
+                    $('#new-comment').val('');
+                    // Tự động refresh danh sách bình luận
+                    setTimeout(() => getProductReviews(), 1000);
+                },
+                error: function(xhr) {
+                    $('#add-review-result').html(`
+                        <div class="error">✗ Lỗi: ${xhr.status} - ${xhr.statusText}</div>
+                        <div>Response: ${xhr.responseText}</div>
+                    `);
+                }
+            });
+        }
+
+        function deleteReview() {
+            const reviewId = $('#review-id').val();
+            
+            if (!reviewId) {
+                $('#delete-review-result').html('<div class="error">✗ Vui lòng nhập ID bình luận!</div>');
+                return;
+            }
+
+            $.ajax({
+                url: `/api/reviews/${reviewId}`,
+                method: 'DELETE',
+                success: function(response) {
+                    $('#delete-review-result').html(`
+                        <div class="success">✓ Thành công!</div>
+                        <div>Response: ${response}</div>
+                    `);
+                    $('#review-id').val('');
+                    // Tự động refresh danh sách bình luận
+                    setTimeout(() => getProductReviews(), 1000);
+                },
+                error: function(xhr) {
+                    $('#delete-review-result').html(`
+                        <div class="error">✗ Lỗi: ${xhr.status} - ${xhr.statusText}</div>
+                        <div>Response: ${xhr.responseText}</div>
+                    `);
+                }
+            });
+        }
+
+        // Tự động load bình luận khi trang load
+        $(document).ready(function() {
+            getProductReviews();
+        });
+    </script>
+</body>
+</html> 

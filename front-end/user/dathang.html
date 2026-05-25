@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>H Market</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .header {
+            width:100%;
+            height: 100px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background-color: #ec211f;
+            padding: 0px 10px;
+            color: white;
+            display: flex;
+            z-index: 1000; 
+        }
+
+        .container {
+            max-width: 1300px; 
+            margin: 0 auto; 
+            width: 100%; 
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background: white;
+            border-radius: 10px;
+            padding: 5px 5px;
+            width: 30%;
+            height: 50px;
+        }
+
+        .search-bar input {
+            border: none;
+            outline: none;
+            width: 325px;
+            padding: 5px;
+        }    
+        button {
+            width: 50px;
+            padding: 1px;
+            background-color: #ec211f;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .cart, .auth-links { 
+            display: flex;
+            align-items: center;
+        }
+
+        .cart a {
+            color: white; 
+            text-decoration: none; 
+        }
+
+        .cart img {
+            width: 60px;
+            height: 60px;
+            margin-right: 5px;
+        }
+
+        .auth-links a {
+            color: white;
+            margin: 20px;
+        }
+        .frame {
+            width: 100%;
+            height:30px;
+            background-color: #f1f0f1;
+            position: fixed; 
+            top: 100px; 
+            left: 0;
+            z-index: 999;
+            padding: 6px;
+            border-bottom: 2px solid gray;
+        }
+        .frame a{
+            text-decoration: none;
+            max-width: 1300px;
+            color: black;
+            font-weight: bold;
+            margin: 0 auto; 
+            width: 100%; 
+            display: flex;
+            justify-content: space-between;
+        }
+        .home {
+            background-color: #f7f7f7;
+            max-width: 1300px; 
+            margin: 0 auto;
+            margin-top: 140px; 
+        }
+        .card {
+            background: white;
+            padding: 20px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+        h2 {
+            margin-bottom: 10px;
+        }
+        .input-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .input-group label {
+            width: 30%;
+            font-weight: bold;
+        }
+        .input-group input {
+            width: 70%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .payment-section {
+            display: flex;
+            gap: 20px;
+        }
+        .payment-method {
+            flex: 1;
+            padding: 10px;
+        }
+
+        .order-summary {
+            flex: 0.5;
+            padding: 10px;
+            text-align: right;
+        }
+        .payment-method button {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            margin: 5px 0;
+            border-radius: 4px;
+            cursor: pointer;
+            text-align: left;
+            background: #ddd;
+        }
+        .payment-method button:hover {
+            border: 2px solid #ec211f;
+        }
+        .order-summary p {
+            display: flex;
+            justify-content: space-between;
+        }
+        .confirm-button {
+            width: 100%;
+            background: #ec211f;
+            color: white;
+            border: none;
+            padding: 10px;
+            font-size: 16px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .footer {
+            width: 100%;
+            margin-top: 538px;
+            border-top: 2px solid red;
+            background-color: white;
+        }
+
+        .footer-top{
+            margin: 0 auto;
+            max-width: 1300px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap:100px;
+        }
+
+        .footer-top img {
+            max-height: 50px; /* Điều chỉnh kích thước icon */
+            margin-right: 10px;
+        }
+
+        .footer-top p {
+            color: brown;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        .footer-top-frame{
+            display:flex;
+            gap: 10px;
+            justify-content: space-between;
+            align-items: center;    
+        }
+        
+        .footer-bottom {
+            padding: 20px 60px;
+            background-color: #d63b2a;
+            color: white;
+        }
+
+        .footer-info h3 {
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .footer-info p {
+            margin: 5px 0;
+        }
+
+        .footer-contact {
+            text-align: center;
+        }
+
+        .social-icons img {
+            width: 50px;
+            height: 50px;
+            margin: 5px;
+            cursor: pointer;
+        }
+
+        .footer-container{
+            max-width: 1300px;
+            width: 100%;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            
+        }
+
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo"> 
+                <a href="trangchu.html">
+                    <img src="/data/logo/logotrangchu.png" alt="LogoTrangChu"  width="100" height="100">
+                </a>
+            </div>
+            <div class="search-bar">
+                <input type="text" placeholder="Tìm kiếm">
+                <button class="close-btn">
+                    <img src="/data/logo/sreach-logo.png" alt="SreachLogo" width="35" height="35">
+                </button>
+            </div>
+            <div class="cart">
+                <a href="giohang.html">
+                    <img src="/data/logo/cart.png" alt="Giỏ hàng">
+                </a>
+                <a href="giohang.html">Giỏ Hàng</a>
+            </div>
+            <div class="auth-links">
+                <a href="dangnhap.html">Đăng nhập</a> | <a href="dangki.html">Đăng ký</a>
+            </div>
+        </div>
+    </header>
+    <div class="frame">
+        <a href="javascript:void(0)" onclick="toggleMenu()">Danh mục sản phẩm</a>
+    </div>
+    <div class="home">
+        <div class="card">
+            <h2>Thông tin đặt hàng</h2>
+            <div class="input-group">
+                <label>Họ và tên người nhận:</label>
+                <input type="text" placeholder="Nhập tên người nhận">
+            </div>
+            <div class="input-group">
+                <label>Số điện thoại:</label>
+                <input type="text" placeholder="Nhập số điện thoại">
+            </div>
+            <div class="input-group">
+                <label>Địa chỉ giao hàng:</label>
+                <input type="text" placeholder="Nhập rõ số nhà, tên đường">
+            </div>
+        </div>
+        <div class="card">
+            <h2>Phương thức thanh toán & Tổng tiền</h2>
+            <div class="payment-section">
+                <div class="payment-method">
+                    <button id="cash-btn" class="payment-option active">💵 Tiền mặt</button>
+                    <button id="online-btn" class="payment-option">💳 Thanh toán online</button>
+                </div>
+                <div class="order-summary">
+                    <p><strong>Tổng tiền:</strong> <span>47.600đ</span></p>
+                    <p><strong>Khuyến mãi:</strong> <span>0đ</span></p>
+                    <p><strong>Thành tiền:</strong> <span>47.600đ</span></p>
+                    <p>(Giá đã bao gồm VAT)</p>
+                    <a href="dathangthanhcong.html">
+                        <button class="confirm-button">Xác nhận đặt hàng</button>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer class="footer">
+        <div class="footer-top">
+            <div class="footer-top-frame">
+                <img src="/data/logo/free_shipping.png" alt="Free Shipping">
+                <p>Miễn phí giao hàng trong phạm vi 2km<br>Giao hàng siêu tốc</p>
+            </div>
+           <div class="footer-top-frame">
+                <img src="/data/logo/hang-chat-luong.png" alt="100% Chính Hãng">
+                <p>Hàng đảm bảo chính hãng</p>
+           </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-container">
+                <div class="footer-info">
+                    <h3>H Market</h3>
+                    <p>Địa chỉ: Xóm Cuốn Cờ, Xã Khôi Kỳ, Huyện Đại Từ, Tỉnh Thái Nguyên</p>
+                    <p>Số điện thoại: 0926858529</p>
+                    <p>Email: hoanggvv2004@gmail.com</p>
+                </div>
+                <div class="footer-contact">
+                    <p>Liên hệ với chúng tôi</p>
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/hwangvis.204" target="_blank">
+                            <img src="/data/logo/Facebook_Logo.png" alt="Facebook">
+                        </a>
+                        <a href="https://zalo.me/0926858529" target="_blank">
+                            <img src="/data/logo/zalo-icon.png" alt="Zalo">
+                        </a> 
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng kí</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f8d7da;
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+        .container {
+            background: white;
+            padding: 10px 50px 50px 50px;
+            border-radius: 20px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            width: 300px;
+        }
+        label {
+            margin-right: 200px;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: red;
+            margin-bottom: 10px;
+        }
+        input {
+            width: 94%;
+            padding: 8px;
+            margin-bottom: 30px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .btn {
+            background-color: #ec211f;
+            color: white;
+            padding: 10px;
+            width: 100%;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background-color: #ec211f;
+        }
+        .register {
+            margin-top: 10px;
+        }
+        .register a {
+            color: #ec211f;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .home-logo {
+            position: absolute;
+            width: 40px; /* Điều chỉnh kích thước logo */
+            height: 40px;
+            cursor: pointer;
+            margin-left:  150px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="trangchu.html">
+            <img src="/data/logo/home-logo.png" alt="Logo Trang Chủ" class="home-logo" >
+        </a>
+        <div class="logo">
+            <img src="/data/logo/logo.png" alt="Logo">
+        </div>
+        <h2>Đăng kí</h2>
+        <div class="input-container">
+            <label for="username">Tài Khoản</label>
+            <input type="text" id="username" placeholder="Nhập tài khoản">
+        </div>
+        <div class="input-container">
+            <label for="password">Mật khẩu</label>
+            <input type="password" id="password" placeholder="Nhập mật khẩu">
+        </div>
+        <div class="input-container">
+            <label for="username">Họ và tên</label>
+            <input type="text" id="name" placeholder="Nhập họ tên của bạn">
+        </div>
+        <div class="input-container">
+            <label for="username">Số điện thoại</label>
+            <input type="text" id="sdt" placeholder="Nhập số điện thoại">
+        </div>
+        <button class="btn" onclick="login()">ĐĂNG KÍ</button>
+        <div class="register">Đã có tài khoản? <a href="dangnhap.html">ĐĂNG NHẬP</a></div>
+    </div>
+    <script>
+        function login() {
+            let username = document.getElementById('username').value;
+            let password = document.getElementById('password').value;
+            if (username && password) {
+                alert('Đăng nhập thành công!');
+            } else {
+                alert('Vui lòng nhập đầy đủ thông tin!');
+            }
+        }
+    </script>
+</body>
+</html>

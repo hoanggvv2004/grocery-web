@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>H Market</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        
+        .header {
+            width:100%;
+            height: 100px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background-color: #ec211f;
+            padding: 0px 10px;
+            color: white;
+            display: flex;
+            z-index: 1000; 
+        }
+
+        body {
+            background-color: #f7f7f7;
+            margin: 0; 
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1300px; 
+            margin: 0 auto; 
+            width: 100%; 
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background: white;
+            border-radius: 10px;
+            padding: 5px 5px;
+            width: 30%;
+            height: 50px;
+        }
+
+        .search-bar input {
+            border: none;
+            outline: none;
+            width: 325px;
+            padding: 5px;
+        }    
+        button {
+            width: 50px;
+            padding: 1px;
+            background-color: #ec211f;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .cart, .auth-links { 
+            display: flex;
+            align-items: center;
+        }
+
+        .cart a {
+            color: white; 
+            text-decoration: none; 
+        }
+
+        .cart img {
+            width: 60px;
+            height: 60px;
+            margin-right: 5px;
+        }
+
+        .auth-links a {
+            color: white;
+            margin: 20px;
+        }
+        .frame {
+            width: 100%;
+            height:30px;
+            background-color: #f1f0f1;
+            position: fixed; 
+            top: 100px; 
+            left: 0;
+            z-index: 999;
+            padding: 6px;
+            border-bottom: 2px solid gray;
+        }
+        .frame a{
+            text-decoration: none;
+            max-width: 1300px;
+            color: black;
+            font-weight: bold;
+            margin: 0 auto; 
+            width: 100%; 
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .menu-main {
+            max-width: 1300px;
+            margin: 0 auto;
+            top: 136px;
+            left: 0;
+            list-style: none;
+            display: none; 
+            align-items: flex-start;
+            z-index: 998; 
+
+        }
+
+        .menu-wrapper {
+            display: flex; /* Đảm bảo menu chính và submenu hiển thị ngang hàng */
+        }
+        .menu-container{
+            width:350px;
+            background: white;
+            box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+            border: 1px solid #ddd;
+        }
+
+        .menu-main li {
+            border-bottom: 1px solid #ddd;
+            max-width: 1300px;
+            margin: 0 auto;
+            display: block;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .menu-main li a {
+            display: block;
+            padding: 10px;
+            text-decoration: none;
+            color: black;
+            cursor: pointer;
+        }
+
+        .menu-main li a:hover {
+            background: #ec211f;
+            color: white;
+        }
+
+        .submenu {
+            display: none;
+            width: 250px;
+            border: 1px solid #ddd;
+            background: white;
+            list-style: none;
+            margin-left: 20px;
+        }
+        .submenu li {
+            border-bottom: 1px solid #ddd;
+            cursor: pointer;
+        }
+        .submenu li a {
+            padding: 10px;
+            text-decoration: none;
+            display: block;
+        }
+
+        .submenu li a:hover {
+            background: #ec211f;
+            color: white;
+        }
+        
+        .home {
+            background-color: #f7f7f7;
+            max-width: 1300px; 
+            margin: 0 auto; 
+            margin-top: 130px;
+        }
+
+        .banner {
+            display: flex;
+            gap: 10px;
+            max-width: 1300px;
+        }
+
+        .left {
+            flex: 2; 
+        }
+
+        .right {
+            flex: 1; 
+            display: flex;
+            flex-direction: column; 
+            gap: 10px;
+        }
+
+        .banner img {
+            width: 100%;
+            height: 560px;   
+        }
+
+        .right img {
+            height: 275px;
+        }
+
+        .home-frame {
+            display: flex;
+            width: 100%; 
+            height: 45px;
+            background: linear-gradient(to right, #ec211f, #ff6a00); 
+            font-size: 20px;
+            color: white;
+            padding-left: 40px;
+            box-sizing: border-box;
+            align-items: center;
+        }
+
+        .product-container {
+            max-width: 1300px;
+            display: flex;
+            gap:10px; 
+            justify-content: center; 
+            flex-wrap: wrap;
+        }
+
+        .card {
+            width: 285px;
+            height: 430px;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 10px;
+            background: white;
+            margin-top: 10px;
+            border: 2px solid transparent;
+            cursor: pointer;
+        }
+
+        .card-content {
+            flex-grow: 1; 
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            border-color: #ec211f; 
+        }
+
+        .card img {
+            display:block;
+            margin: 0 auto;
+            width: 100%;
+            height: 240px;
+            border-radius: 10px;     
+        }
+
+        .product-name {
+            font-size: 16px;
+            flex-grow: 1;
+        }
+
+        .price {
+            font-weight: bold;
+            color: black;
+            font-size: 16px;
+        }
+
+        .stars {
+            color: gold;
+            font-size: 12px;
+        }
+
+        .card-footer{
+            margin-top: auto;
+        }
+
+        .buy-btn {
+            color: white;
+            padding: 8px;
+            font-size: 16px;
+            border-radius: 3px;
+            cursor: pointer;
+            width: 100%;
+            margin-top :10px;
+            transition: 0.3s;
+        }
+
+        .buy-btn:hover {
+            background-color: #ff6a00; 
+        } 
+        
+        .footer {
+            width: 100%;
+            margin-top: 10px;
+            border-top: 2px solid red;
+            background-color: white;
+        }
+
+        .footer-top{
+            margin: 0 auto;
+            max-width: 1300px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap:100px;
+        }
+
+        .footer-top img {
+            max-height: 50px; /* Điều chỉnh kích thước icon */
+            margin-right: 10px;
+        }
+
+        .footer-top p {
+            color: brown;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        .footer-top-frame{
+            display:flex;
+            gap: 10px;
+            justify-content: space-between;
+            align-items: center;    
+        }
+        
+        .footer-bottom {
+            padding: 20px 60px;
+            background-color: #d63b2a;
+            color: white;
+        }
+
+        .footer-info h3 {
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .footer-info p {
+            margin: 5px 0;
+        }
+
+        .footer-contact {
+            text-align: center;
+        }
+
+        .social-icons img {
+            width: 50px;
+            height: 50px;
+            margin: 5px;
+            cursor: pointer;
+        }
+
+        .footer-container{
+            max-width: 1300px;
+            width: 100%;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            
+        }
+
+    </style>
+    <script>
+        function toggleMenu() {
+            var menu = document.getElementById("menu");
+            if (menu.style.display === "block") {
+                menu.style.display = "none";
+            } else {
+                menu.style.display = "block";
+            }
+        }
+    
+        // Ẩn menu khi click ra ngoài
+        document.addEventListener("click", function(event) {
+            var menu = document.getElementById("menu");
+            var frame = document.querySelector(".frame");
+    
+            if (!menu.contains(event.target) && !frame.contains(event.target)) {
+                menu.style.display = "none";
+            }
+        });
+
+        function showSubMenu(id) {
+            // Ẩn tất cả menu con trước khi hiển thị menu con mới
+            var submenus = document.querySelectorAll('.submenu');
+            submenus.forEach(menu => menu.style.display = 'none');
+
+            // Hiển thị menu con tương ứng
+            var submenu = document.getElementById(id);
+            if (submenu) {
+                submenu.style.display = 'block';
+            }
+        }
+
+        function hideSubMenu() {
+                var submenus = document.querySelectorAll('.submenu');
+                submenus.forEach(menu => menu.style.display = 'none');
+        }
+    </script>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo"> 
+                <a href="trangchu.html">
+                    <img src="/data/logo/logotrangchu.png" alt="LogoTrangChu"  width="100" height="100">
+                </a>
+            </div>
+            <div class="search-bar">
+                <input type="text" placeholder="Tìm kiếm">
+                <button class="close-btn">
+                    <img src="/data/logo/sreach-logo.png" alt="SreachLogo" width="35" height="35">
+                </button>
+            </div>
+            <div class="cart">
+                <a href="#">
+                    <img src="/data/logo/cart.png" alt="Giỏ hàng">
+                </a>
+                <a href="#">Giỏ Hàng</a>
+            </div>
+            <div class="auth-links">
+                <a href="dangnhap.html">Đăng nhập</a> | <a href="dangki.html">Đăng ký</a>
+            </div>
+        </div>
+    </header>
+    <div class="frame">
+        <a href="javascript:void(0)" onclick="toggleMenu()">Danh mục sản phẩm</a>
+        <div class="menu-main" id="menu">
+            <div class="menu-wrapper">
+                <div class="menu-container">
+                    <li><a href="#" onclick="hideSubMenu(); return false;">Trứng - Đậu Hũ</a></li>
+                    <li><a href="#" onclick="showSubMenu('submenu-milk'); return false;">Sữa</a></li>
+                    <li><a href="#" onclick="showSubMenu('submenu-fruit'); return false;">Rau - Củ - Quả</a></li>
+                    <li><a href="#" onclick="showSubMenu('submenu-wash'); return false;">Nước Giặt, Tẩy Rửa</a></li>
+                    <li><a href="#" onclick="showSubMenu('submenu-personalCare'); return false;">Đồ Chăm Sóc Cá Nhân</a></li>
+                    <li><a href="#" onclick="showSubMenu('submenu-meat'); return false;">Thịt</a></li>
+                    <li><a href="#" onclick="showSubMenu('submenu-drink'); return false;">Đồ Uống</a></li>
+                    <li><a href="#" onclick="showSubMenu('submenu-fastFood'); return false;">Thực Phẩm Ăn Liền</a></li>
+                    <li><a href="#" onclick="showSubMenu('submenu-dryFood'); return false;">Thực Phẩm Khô</a></li>
+                    <li><a href="#" onclick="showSubMenu('submenu-giaVi'); return false;">Gia Vị</a></li>
+                    <li><a href="#" onclick="showSubMenu('submenu-houseItems'); return false;">Đồ Gia Dụng</a></li>
+                    <li><a href="#" onclick="showSubMenu('submenu-houseItems'); return false;">Chăm Sóc Bé</a></li>
+                    <li><a href="#" onclick="hideSubMenu(); return false;">Đồ Chơi</a></li>
+                </div>   
+                <div class="submenu" id="submenu-milk">
+                    <li><a href="#">Sữa Tươi</a></li>
+                    <li><a href="#">Sữa Hạt - Sữa Đậu</a></li>
+                    <li><a href="#">Sữa Bột</a></li>
+                </div>
+                <div class="submenu" id="submenu-fruit">
+                    <li><a href="#">Rau Lá</a></li>
+                    <li><a href="#">Củ</a></li>
+                    <li><a href="#">Quả</a></li>
+                </div>
+                <div class="submenu" id="submenu-wash">
+                    <li><a href="#">Nước Giặt</a></li>
+                    <li><a href="#">Nước Xả</a></li>
+                    <li><a href="#">Nước Rửa Chén</a></li>
+                    <li><a href="#">Bình Xịt Côn Trùng</a></li>
+                    <li><a href="#">Nước Lau Sàn - Lau Kính</a></li>
+                    <li><a href="#">Nước Tẩy Rửa</a></li>
+                </div>
+                <div class="submenu" id="submenu-personalCare">
+                    <li><a href="#">Chăm Sóc Răng Miệng</a></li>
+                    <li><a href="#">Chăm Sóc Da</a></li>
+                    <li><a href="#">Chăm Sóc Phụ Nữ</a></li>
+                    <li><a href="#">Khăn Giấy, Khăn Ướt</a></li>
+                    <li><a href="#">Chăm Sóc Cá Nhân KhácKhác</a></li>
+                </div>
+                <div class="submenu" id="submenu-meat">
+                    <li><a href="#">Thịt</a></li>
+                    <li><a href="#">Hải Sản</a></li>
+                </div>
+                <div class="submenu" id="submenu-drink">
+                    <li><a href="#">Đồ Uống Có Cồn</a></li>
+                    <li><a href="#">Nước Ngọt</a></li>
+                    <li><a href="#">Nước Lọc Các Loại</a></li>
+                    <li><a href="#">Cà Phê</a></li>
+                </div>
+                <div class="submenu" id="submenu-fastFood">
+                    <li><a href="#">Mì</a></li>
+                    <li><a href="#">Miến</a></li>
+                    <li><a href="#">Cháo</a></li>
+                    <li><a href="#">Phở</a></li>
+                    <li><a href="#">Bún</a></li>
+                </div>
+                <div class="submenu" id="submenu-dryFood">
+                    <li><a href="#">Gạo</a></li>
+                    <li><a href="#">Ngũ Cốc</a></li>
+                    <li><a href="#">Thực Phẩm Đóng Hộp</a></li>
+                    <li><a href="#">Bột Các Loại</a></li>
+                </div>
+                <div class="submenu" id="submenu-giaVi">
+                    <li><a href="#">Dầu Ăn</a></li>
+                    <li><a href="#">Nước Mắm</a></li>
+                    <li><a href="#">Nước Tương</a></li>
+                    <li><a href="#">Đường</a></li>
+                    <li><a href="#">Hạt Nêm</a></li>
+                    <li><a href="#">Các Gia Vị Khác</a></li>
+                </div>
+                <div class="submenu" id="submenu-houseItems">
+                    <li><a href="#">Đồ Dùng Phòng Ngủ</a></li>
+                    <li><a href="#">Đồ Dùng Nhà Bếp</a></li>
+                    <li><a href="#">Đồ Dùng Trong Nhà</a></li>
+                    <li><a href="#">Dụng Cụ Sửa Chữa</a></li>
+                    <li><a href="#">Thiết Bị Dùng Điện Trong Nhà</a></li>
+                </div>
+                <div class="submenu" id="submenu-babyCare">
+                    <li><a href="#">Sữa Bột - Sữa Dinh Dưỡng</a></li>
+                    <li><a href="#">Tã - Bỉm</a></li>
+                    <li><a href="#">Sữa Tắm, Gội Cho Bé</a></li>
+                    <li><a href="#">Chăm Sóc Cá Nhân Cho Bé</a></li>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="home">
+        <div class="banner">
+            <div class="left">
+                <img src="/data/logo/anhbiatrangchu.png" alt="Ảnh lớn">
+            </div>
+            <div class="right">
+                <img src="/data/logo/anhbianho.jpg" alt="Ảnh nhỏ 1" >
+                <img src="/data/logo/anhbianho1.jpg" alt="Ảnh nhỏ 2">
+            </div>
+        </div>
+        <div class="home-frame">
+            <p> Sản phẩm bán chạy hôm nay</p>
+        </div>
+        <div class= "product-container">
+            <div class="card" onclick="window.location.href='chitietsanpham.html'">
+                <div class="card-content">
+                    <img src="/data/giavi/nuoc-mam-nam-ngu-10-do-dam-chai-900ml.jpg" alt="Nuoc Mam Nam Ngu chai 900ml">
+                    <div class="product-name">Nước mắm nam ngư 900ml</div> 
+                    <div class="price">64.000đ</div>
+                    <div class="stars">⭐⭐⭐⭐☆</div>
+                </div>
+                <div class="card-footer">
+                    <button class="buy-btn">Thêm vào giỏ</button>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-content">
+                    <img src="/data/rau-cu-qua/rau-mong-toi-400g.jpg" alt="Rau Mong Toi">
+                    <div class="product-name">Rau mồng tơi 400g/bó</div>
+                    <div class="price">5.000đ</div>
+                    <div class="stars">⭐⭐⭐⭐☆</div>
+                </div>
+                <div class="card-footer">
+                    <button class="buy-btn">Thêm vào giỏ</button>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-content">
+                    <img src="/data/trung/TrunggaOmega3Dabaco.jpg" alt="Trung ga Omega3 Dabaco">
+                    <div class="product-name">Trứng gà Omega 3 Dabaco hộp 10 quả</div>
+                    <div class="price">57.000đ</div>
+                    <div class="stars">⭐⭐⭐⭐☆</div>
+                </div>
+                <div class="card-footer">
+                    <button class="buy-btn">Thêm vào giỏ</button>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-content">
+                    <img src="/data/cham soc ca nhan/Kem đánh răng Colgate Maxfress bamboo Charcoal 225g + bàn chải đánh răng.png" alt="Kem đánh răng Colgate Maxfress bamboo Charcoal 225g + bàn chải đánh răng">
+                    <div class="product-name">Kem đánh răng Colgate Maxfress bamboo Charcoal 225g + bàn chải đánh răng</div>
+                    <div class="price">52.000đ</div>
+                    <div class="stars">⭐⭐⭐⭐☆</div>
+                </div>
+                <div class="card-footer">
+                    <button class="buy-btn">Thêm vào giỏ</button>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-content">
+                    <img src="/data/thuc pham an lien/Thùng 30 gói mì xào khô vị tôm xào chua ngọt Hảo Hảo 75g.jpg" alt="Thùng 30 gói mì xào khô vị tôm xào chua ngọt Hảo Hảo 75g">
+                    <div class="product-name">Thùng 30 gói mì xào khô vị tôm xào chua ngọt Hảo Hảo 75g</div>
+                    <div class="price">128.000đ</div>
+                    <div class="stars">⭐⭐⭐⭐☆</div>
+                </div>
+                <div class="card-footer">
+                    <button class="buy-btn">Thêm vào giỏ</button>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-content">
+                    <img src="/data/do uong/Nước uống sữa trái cây hương dâu Nutri Boost chai 1L.jpg" alt="Nước uống sữa trái cây hương dâu Nutri Boost chai 1L">
+                    <div class="product-name">Nước uống sữa trái cây hương dâu Nutri Boost chai 1L</div>
+                    <div class="price">18.800đ</div>
+                    <div class="stars">⭐⭐⭐⭐☆</div>
+                </div>
+                <div class="card-footer">
+                    <button class="buy-btn">Thêm vào giỏ</button>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-content">
+                    <img src="/data/do uong/Nước uống sữa trái cây hương cam Nutri Boost chai 1L.jpg" alt="Nước uống sữa trái cây hương cam Nutri Boost chai 1L">
+                    <div class="product-name">Nước uống sữa trái cây hương cam Nutri Boost chai 1L</div>
+                    <div class="price">18.800đ</div>
+                    <div class="stars">⭐⭐⭐⭐☆</div>
+                </div>
+                <div class="card-footer">
+                    <button class="buy-btn">Thêm vào giỏ</button>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-content">
+                    <img src="/data/rau-cu-qua/rau-mong-toi-400g.jpg" alt="Rau Mong Toi">
+                    <div class="product-name">Rau mồng tơi 400g/bó</div>
+                    <div class="price">5.000đ</div>
+                    <div class="stars">⭐⭐⭐⭐☆</div>
+                </div>
+                <div class="card-footer">
+                    <button class="buy-btn">Thêm vào giỏ</button>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-content">
+                    <img src="/data/trung/TrunggaOmega3Dabaco.jpg" alt="Trung ga Omega3 Dabaco">
+                    <div class="product-name">Trứng gà Omega 3 Dabaco hộp 10 quả</div>
+                    <div class="price">57.000đ</div>
+                    <div class="stars">⭐⭐⭐⭐☆</div>
+                </div>
+                <div class="card-footer">
+                    <button class="buy-btn">Thêm vào giỏ</button>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-content">
+                    <img src="/data/cham soc ca nhan/Kem đánh răng Colgate Maxfress bamboo Charcoal 225g + bàn chải đánh răng.png" alt="Kem đánh răng Colgate Maxfress bamboo Charcoal 225g + bàn chải đánh răng">
+                    <div class="product-name">Kem đánh răng Colgate Maxfress bamboo Charcoal 225g + bàn chải đánh răng</div>
+                    <div class="price">52.000đ</div>
+                    <div class="stars">⭐⭐⭐⭐☆</div>
+                </div>
+                <div class="card-footer">
+                    <button class="buy-btn">Thêm vào giỏ</button>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-content">
+                    <img src="/data/thuc pham an lien/Thùng 30 gói mì xào khô vị tôm xào chua ngọt Hảo Hảo 75g.jpg" alt="Thùng 30 gói mì xào khô vị tôm xào chua ngọt Hảo Hảo 75g">
+                    <div class="product-name">Thùng 30 gói mì xào khô vị tôm xào chua ngọt Hảo Hảo 75g</div>
+                    <div class="price">128.000đ</div>
+                    <div class="stars">⭐⭐⭐⭐☆</div>
+                </div>
+                <div class="card-footer">
+                    <button class="buy-btn">Thêm vào giỏ</button>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-content">
+                    <img src="/data/do uong/Nước uống sữa trái cây hương dâu Nutri Boost chai 1L.jpg" alt="Nước uống sữa trái cây hương dâu Nutri Boost chai 1L">
+                    <div class="product-name">Nước uống sữa trái cây hương dâu Nutri Boost chai 1L</div>
+                    <div class="price">18.800đ</div>
+                    <div class="stars">⭐⭐⭐⭐☆</div>
+                </div>
+                <div class="card-footer">
+                    <button class="buy-btn">Thêm vào giỏ</button>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-content">
+                    <img src="/data/do uong/Nước uống sữa trái cây hương cam Nutri Boost chai 1L.jpg" alt="Nước uống sữa trái cây hương cam Nutri Boost chai 1L">
+                    <div class="product-name">Nước uống sữa trái cây hương cam Nutri Boost chai 1L</div>
+                    <div class="price">18.800đ</div>
+                    <div class="stars">⭐⭐⭐⭐☆</div>
+                </div>
+                <div class="card-footer">
+                    <button class="buy-btn">Thêm vào giỏ</button>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-content">
+                    <img src="/data/giavi/nuoc-mam-nam-ngu-10-do-dam-chai-900ml.jpg" alt="Nuoc Mam Nam Ngu chai 900ml">
+                    <div class="product-name">Nước mắm nam ngư 900ml</div>
+                    <div class="price">64.000đ</div>
+                    <div class="stars">⭐⭐⭐⭐☆</div>
+                </div>
+                <button class="buy-btn">Thêm vào giỏ</button>
+            </div>
+            <div class="card">
+                <div class="card-content">
+                    <img src="/data/rau-cu-qua/rau-mong-toi-400g.jpg" alt="Rau Mong Toi">
+                    <div class="product-name">Rau mồng tơi 400g/bó</div>
+                    <div class="price">5.000đ</div>
+                    <div class="stars">⭐⭐⭐⭐☆</div>
+                </div>
+                <div class="card-footer">
+                    <button class="buy-btn">Thêm vào giỏ</button>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-content">
+                    <img src="/data/trung/TrunggaOmega3Dabaco.jpg" alt="Trung ga Omega3 Dabaco">
+                    <div class="product-name">Trứng gà Omega 3 Dabaco hộp 10 quả</div>
+                    <div class="price">57.000đ</div>
+                    <div class="stars">⭐⭐⭐⭐☆</div>
+                </div>
+                <div class="card-footer">
+                    <button class="buy-btn">Thêm vào giỏ</button>
+                </div>
+            </div>
+        </div>
+    </div>    
+    <footer class="footer">
+        <div class="footer-top">
+            <div class="footer-top-frame">
+                <img src="/data/logo/free_shipping.png" alt="Free Shipping">
+                <p>Miễn phí giao hàng trong phạm vi 2km<br>Giao hàng siêu tốc</p>
+            </div>
+           <div class="footer-top-frame">
+                <img src="/data/logo/hang-chat-luong.png" alt="100% Chính Hãng">
+                <p>Hàng đảm bảo chính hãng</p>
+           </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-container">
+                <div class="footer-info">
+                    <h3>H Market</h3>
+                    <p>Địa chỉ: Xóm Cuốn Cờ, Xã Khôi Kỳ, Huyện Đại Từ, Tỉnh Thái Nguyên</p>
+                    <p>Số điện thoại: 0926858529</p>
+                    <p>Email: hoanggvv2004@gmail.com</p>
+                </div>
+                <div class="footer-contact">
+                    <p>Liên hệ với chúng tôi</p>
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/hwangvis.204" target="_blank">
+                            <img src="/data/logo/Facebook_Logo.png" alt="Facebook">
+                        </a>
+                        <a href="https://zalo.me/0926858529" target="_blank">
+                            <img src="/data/logo/zalo-icon.png" alt="Zalo">
+                        </a>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

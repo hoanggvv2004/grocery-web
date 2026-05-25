@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>H Market</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+            margin: 0px;
+            padding: 0px;
+        }
+        
+        .header {
+            width:100%;
+            height: 100px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background-color: #ec211f;
+            padding: 0px 10px;
+            color: white;
+            display: flex;
+            z-index: 1000; 
+        }
+
+        body {
+            background-color: #f7f7f7;
+            margin: 0; 
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1300px; 
+            margin: 0 auto; 
+            width: 100%; 
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .auth-links a {
+            color: white;
+            margin: 20px;
+        }
+       
+        .home {
+            background-color: #f7f7f7;
+            max-width: 1300px; 
+            margin: 0 auto; 
+            margin-top: 130px;
+        }
+        .home-container {
+            display: flex;
+            width: 100%;
+        }
+
+        .sidebar {
+            width: 250px;
+            background: white;
+            padding: 20px;
+            height: 100vh;
+            position: fixed;
+        }
+
+        .sidebar nav a {
+            display: block;
+            padding: 10px;
+            text-decoration: none;
+            color: black;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .sidebar nav a:hover {
+            background: #ddd;
+            border: 1px solid #ec211f;
+        }
+
+        .h2{
+            margin: 10px;
+        }
+
+        .content {
+            margin-left: 250px;
+            flex-grow: 1;
+            height: 100vh;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .dashboard {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.1);
+        }
+        .summary {
+            background: #f7f7f7;
+            padding: 15px; 
+            margin: 15px auto;
+            box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1); 
+            max-width: 600px;
+
+        }
+        .summary p{
+            display: flex;
+            justify-content: space-between;
+            margin: 5px;
+        }
+
+    </style>
+     <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const dailyCanvas = document.getElementById('dailyRevenueChart');
+            const monthlyCanvas = document.getElementById('monthlyRevenueChart');
+    
+            if (dailyCanvas && monthlyCanvas) {
+                const dailyCtx = dailyCanvas.getContext('2d');
+                new Chart(dailyCtx, {
+                    type: 'line',
+                    data: {
+                        labels: ['06:00', '09:00', '12:00', '15:00'],
+                        datasets: [{
+                            label: 'Doanh thu hôm nay',
+                            data: [0, 1.2, 2.5, 3.5],
+                            borderColor: 'red',
+                            fill: true,
+                            backgroundColor: 'rgba(255, 99, 132, 0.2)'
+                        }]
+                    }
+                });
+    
+                const monthlyCtx = monthlyCanvas.getContext('2d');
+                new Chart(monthlyCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Tháng 1', 'Tháng 2', 'Tháng 3', 'Tháng 4', 'Tháng 5'],
+                        datasets: [{
+                            label: 'Doanh thu',
+                            data: [140, 130, 150, 120, 160],
+                            backgroundColor: 'blue'
+                        }]
+                    }
+                });
+            }
+        });
+    </script>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo"> 
+                <a href="trangchu.html">
+                    <img src="/data/logo/logotrangchu.png" alt="LogoTrangChu"  width="100" height="100">
+                </a>
+            </div>
+            <div class="auth-links">
+                <p>Xin chào, admin</p>
+            </div>
+        </div>
+    </header>
+    <div class="home">
+        <div class="home-container">
+            <aside class="sidebar">
+                <nav>
+                    <a href="quanlycuahang.html">Quản Lý Cửa Hàng</a>
+                    <a href="quanlysanppham.html">Quản Lý Sản Phẩm</a>
+                    <a href="quanlynhanvien.html">Quản Lý Nhân Viên</a>
+                    <a href="quanlykhachhang.html">Quản Lý Khách Hàng</a>
+                    <a href="quanlyhoadon.html">Quản Lý Hóa Đơn</a>
+                </nav>
+            </aside>
+            <main class="content">
+                <section class="dashboard">
+                    <h2>Doanh thu hôm nay</h2>
+                    <p>(Đơn vị: Triệu đồng)</p>
+                    <canvas id="dailyRevenueChart"></canvas>
+                    <div class="summary">
+                        <p><strong>Tổng giá nhập hàng:</strong> <span>2.845.000</span></p>
+                        <p><strong>Tổng tiền bán hàng:</strong> <span>4.000.000</span></p>
+                        <p><strong>Lợi nhuận:</strong> <span>1.155.000</span></p>
+                    </div>
+                </section>
+                <section class="dashboard">
+                    <h2>Doanh thu theo tháng</h2> <p>(Đơn vị: Triệu đồng)</p>
+                    <canvas id="monthlyRevenueChart"></canvas>
+                </section>
+            </main>
+        </div>
+    </div>
+</body>
+</html>

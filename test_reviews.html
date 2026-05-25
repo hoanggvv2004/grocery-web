@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test API Bình luận</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <h1>Test API Bình luận</h1>
+    
+    <h2>1. Thêm bình luận</h2>
+    <div>
+        <label>Product ID:</label>
+        <input type="number" id="productId" value="1">
+    </div>
+    <div>
+        <label>Nội dung bình luận:</label>
+        <textarea id="reviewText" rows="4" cols="50"></textarea>
+    </div>
+    <button onclick="testAddReview()">Thêm bình luận</button>
+    
+    <h2>2. Lấy bình luận theo sản phẩm</h2>
+    <div>
+        <label>Product ID:</label>
+        <input type="number" id="getProductId" value="1">
+    </div>
+    <button onclick="testGetReviews()">Lấy bình luận</button>
+    <div id="reviewsResult"></div>
+    
+    <h2>3. Xóa bình luận</h2>
+    <div>
+        <label>Review ID:</label>
+        <input type="number" id="reviewId" value="1">
+    </div>
+    <button onclick="testDeleteReview()">Xóa bình luận</button>
+    
+    <script>
+        function testAddReview() {
+            const productId = document.getElementById('productId').value;
+            const reviewText = document.getElementById('reviewText').value;
+            
+            $.ajax({
+                url: '/api/reviews/' + productId,
+                type: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify({
+                    reviewText: reviewText
+                }),
+                success: function(response) {
+                    alert('Thành công: ' + response);
+                },
+                error: function(xhr) {
+                    alert('Lỗi: ' + xhr.responseText);
+                }
+            });
+        }
+        
+        function testGetReviews() {
+            const productId = document.getElementById('getProductId').value;
+            
+            $.ajax({
+                url: '/api/reviews/product/' + productId,
+                type: 'GET',
+                success: function(reviews) {
+                    let html = '<h3>Bình luận:</h3>';
+                    if (reviews.length === 0) {
+                        html += '<p>Chưa có bình luận nào</p>';
+                    } else {
+                        reviews.forEach(function(review) {
+                            html += `
+                                <div style="border: 1px solid #ccc; padding: 10px; margin: 10px 0;">
+                                    <strong>${review.reviewerName}</strong> - ${review.reviewDate}<br>
+                                    ${review.reviewText}
+                                </div>
+                            `;
+                        });
+                    }
+                    document.getElementById('reviewsResult').innerHTML = html;
+                },
+                error: function(xhr) {
+                    alert('Lỗi: ' + xhr.responseText);
+                }
+            });
+        }
+        
+        function testDeleteReview() {
+            const reviewId = document.getElementById('reviewId').value;
+            
+            $.ajax({
+                url: '/api/reviews/' + reviewId,
+                type: 'DELETE',
+                success: function(response) {
+                    alert('Thành công: ' + response);
+                },
+                error: function(xhr) {
+                    alert('Lỗi: ' + xhr.responseText);
+                }
+            });
+        }
+    </script>
+</body>
+</html> 

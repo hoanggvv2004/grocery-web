@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>H Market</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+            margin: 0px;
+            padding: 0px;
+        }
+        
+        .header {
+            width:100%;
+            height: 100px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background-color: #ec211f;
+            padding: 0px 10px;
+            color: white;
+            display: flex;
+            z-index: 1000; 
+        }
+
+        body {
+            background-color: #f7f7f7;
+            margin: 0; 
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1300px; 
+            margin: 0 auto; 
+            width: 100%; 
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .auth-links a {
+            color: white;
+            margin: 20px;
+        }
+
+        .home {
+            background-color: #f7f7f7;
+            max-width: 1300px; 
+            margin: 0 auto; 
+            margin-top: 130px;
+        }
+
+        .home-container {
+            display: flex;
+            width: 100%;
+        }
+
+        .sidebar {
+            width: 250px;
+            background: white;
+            padding: 20px;
+            height: 100vh;
+            position: fixed;
+        }
+
+        .sidebar nav a {
+            display: block;
+            padding: 10px;
+            text-decoration: none;
+            color: black;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .sidebar nav a:hover {
+            background: #ddd;
+            border: 1px solid #ec211f;
+        }
+
+        .h2{
+            margin: 10px;
+        }
+
+        .content {
+            margin-left: 250px;
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .content-head{
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .dashboard {
+            background: white;
+            padding: 20px 40px 20px 40px ;
+            margin-bottom: 20px;
+            box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.1);
+            max-height: 1100px;
+            min-height: 1100px; 
+        }
+
+        .dash-title {
+            display: flex;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        .dash-title a {
+            text-decoration: none;
+            color: black;
+            margin-bottom: 5px;
+        }
+
+        .dash-img {
+            width: 35px; 
+            height: 35px;
+            vertical-align: middle;
+        }
+
+        .add-button {
+            padding: 10px 15px;
+            background: white;
+            margin-left: 565px;
+            color: #ec211f;
+            border: 1px solid #ec211f;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+
+        .add-button:hover {
+            background: #ec211f;
+            color:white;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 20px;
+            width: 500px;
+            border-radius: 5px;
+            text-align: center;
+            position: relative;
+        }
+
+        .close {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .form-group {
+            margin-bottom: 10px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: lighter;
+            margin-top:10px;
+            margin-bottom: 5px;
+            font-size: 16px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .submit-button {
+            background-color: white;
+            color: #ec211f;
+            padding: 10px;
+            border: 1px solid #ec211f;
+            cursor: pointer;
+            width: 100%;
+            border-radius: 5px;
+            font-size: 20px;
+        }
+
+        .submit-button:hover {
+            background-color: #ec211f;
+            color:white;
+        }
+            
+        .menu-main {
+            max-width: 1300px;
+            margin: 0 auto;
+            top: 136px;
+            left: 0;
+            list-style: none;
+            display: none; 
+            align-items: flex-start;
+            z-index: 998; 
+        }
+
+        .menu-wrapper {
+            display: flex; 
+        }
+        .menu-container{
+            width:350px;
+            background: white;
+            box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+            border: 1px solid #ddd;
+        }
+
+        .menu-main li {
+            border-bottom: 1px solid #ddd;
+            max-width: 1300px;
+            margin: 0 auto;
+            display: block;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .menu-main li a {
+            display: block;
+            padding: 10px;
+            text-decoration: none;
+            color: black;
+            cursor: pointer;
+        }
+
+        .menu-main li a:hover {
+            background: #ec211f;
+            color: white;
+        }
+
+        .submenu {
+            display: none;
+            width: 250px;
+            border: 1px solid #ddd;
+            background: white;
+            list-style: none;
+            margin-left: 20px;
+        }
+        .submenu li {
+            border-bottom: 1px solid #ddd;
+            cursor: pointer;
+        }
+        .submenu li a {
+            padding: 10px;
+            text-decoration: none;
+            display: block;
+        }
+
+        .submenu li a:hover {
+            background: #ec211f;
+            color: white;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin-top: 10px;
+            max-height: 1000px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            position: sticky;
+            top: 0;
+            background: #f4f4f4; 
+            z-index: 2;
+            border: 1px solid #ddd;
+        }
+
+        td, th {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th:nth-child(1) {
+            width: 40%;
+        }
+        th:nth-child(2),
+        th:nth-child(3),
+        th:nth-child(4) {
+            width: 15%;
+        }
+        th:nth-child(5) {
+            width: 15%;
+        }
+        .sort-container {
+            display: flex;
+            align-items: center;
+        }
+        .sort-buttons {
+            display: flex;
+            flex-direction: column;
+            margin-left: 15px;
+        }
+        .sort-buttons button {
+            display: block;
+            width: 25px;
+            height: 25px;
+            border: 1px solid #ddd;
+            background: white;
+            cursor: pointer;
+        }
+        .sort-buttons button:hover {
+            background: #f0f0f0;
+        }
+    </style>
+    <script>
+        function toggleMenu() {
+            var menu = document.getElementById("menu");
+            if (menu.style.display === "block") {
+                menu.style.display = "none";
+            } else {
+                menu.style.display = "block";
+            }
+        }
+    
+        // Ẩn menu khi click ra ngoài
+        document.addEventListener("click", function(event) {
+            var menu = document.getElementById("menu");
+            var frame = document.querySelector(".frame");
+    
+            if (!menu.contains(event.target) && !frame.contains(event.target)) {
+                menu.style.display = "none";
+            }
+        });
+
+        function showSubMenu(id) {
+            // Ẩn tất cả menu con trước khi hiển thị menu con mới
+            var submenus = document.querySelectorAll('.submenu');
+            submenus.forEach(menu => menu.style.display = 'none');
+
+            // Hiển thị menu con tương ứng
+            var submenu = document.getElementById(id);
+            if (submenu) {
+                submenu.style.display = 'block';
+            }
+        }
+
+        function hideSubMenu() {
+                var submenus = document.querySelectorAll('.submenu');
+                submenus.forEach(menu => menu.style.display = 'none');
+        }
+
+        function openModal() {
+            document.getElementById("addProductModal").style.display = "flex";
+        }
+
+        function closeModal() {
+            document.getElementById("addProductModal").style.display = "none";
+        }
+
+        window.onclick = function(event) {
+            let modal = document.getElementById("addProductModal");
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+    </script>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo"> 
+                <a href="trangchu.html">
+                    <img src="/data/logo/logotrangchu.png" alt="LogoTrangChu"  width="100" height="100">
+                </a>
+            </div>
+            <div class="auth-links">
+                <p>Xin chào, admin</p>
+            </div>
+        </div>
+    </header>
+    <div class="home">
+        <div class="home-container">
+             <aside class="sidebar">
+                <nav>
+                    <a href="quanlycuahang.html">Quản Lý Cửa Hàng</a>
+                    <a href="quanlysanppham.html">Quản Lý Sản Phẩm</a>
+                    <a href="quanlynhanvien.html">Quản Lý Nhân Viên</a>
+                    <a href="quanlykhachhang.html">Quản Lý Khách Hàng</a>
+                    <a href="quanlyhoadon.html">Quản Lý Hóa Đơn</a>
+                </nav>
+            </aside>
+            <div class="content">
+                <section class="dashboard">
+                    <h2 class="dash-title">
+                        <div class="content-head">
+                            <a href="javascript:void(0)" onclick="toggleMenu()">
+                                <img src="/data/logo/list-logo.png" alt="List" class="dash-img">
+                                Danh sách sản phẩm
+                            </a>
+                            <button class="add-button" onclick="openModal()">➕ Thêm</button>
+                        </div>
+                        <div id="addProductModal" class="modal">
+                            <div class="modal-content">
+                                <span class="close" onclick="closeModal()">&times;</span>
+                                <h2>Thêm Sản Phẩm</h2>
+                                <form>
+                                    <div class="form-group">
+                                        <label>Tên sản phẩm</label>
+                                        <input type="text" placeholder="Nhập tên sản phẩm">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Giá nhập</label>
+                                        <input type="number" placeholder="Nhập giá mua">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Giá bán</label>
+                                        <input type="number" placeholder="Nhập giá bán">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Hạn sử dụng</label>
+                                        <input type="date">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Số lượng</label>
+                                        <input type="number" placeholder="Nhập số lượng">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Hình ảnh</label>
+                                        <input type="text" placeholder="Gắn link hình ảnh vào đây">
+                                    </div>
+                                    <button type="submit" class="submit-button">Thêm sản phẩm</button>
+                                </form>
+                            </div>
+                        </div>
+                    </h2>
+                    <div class="menu-main" id="menu">
+                        <div class="menu-wrapper">
+                            <div class="menu-container">
+                                <li><a href="#" onclick="hideSubMenu(); return false;">Trứng - Đậu Hũ</a></li>
+                                <li><a href="#" onclick="showSubMenu('submenu-milk'); return false;">Sữa</a></li>
+                                <li><a href="#" onclick="showSubMenu('submenu-fruit'); return false;">Rau - Củ - Quả</a></li>
+                                <li><a href="#" onclick="showSubMenu('submenu-wash'); return false;">Nước Giặt, Tẩy Rửa</a></li>
+                                <li><a href="#" onclick="showSubMenu('submenu-personalCare'); return false;">Đồ Chăm Sóc Cá Nhân</a></li>
+                                <li><a href="#" onclick="showSubMenu('submenu-meat'); return false;">Thịt</a></li>
+                                <li><a href="#" onclick="showSubMenu('submenu-drink'); return false;">Đồ Uống</a></li>
+                                <li><a href="#" onclick="showSubMenu('submenu-fastFood'); return false;">Thực Phẩm Ăn Liền</a></li>
+                                <li><a href="#" onclick="showSubMenu('submenu-dryFood'); return false;">Thực Phẩm Khô</a></li>
+                                <li><a href="#" onclick="showSubMenu('submenu-giaVi'); return false;">Gia Vị</a></li>
+                                <li><a href="#" onclick="showSubMenu('submenu-houseItems'); return false;">Đồ Gia Dụng</a></li>
+                                <li><a href="#" onclick="showSubMenu('submenu-houseItems'); return false;">Chăm Sóc Bé</a></li>
+                                <li><a href="#" onclick="hideSubMenu(); return false;">Đồ Chơi</a></li>
+                            </div>   
+                            <div class="submenu" id="submenu-milk">
+                                <li><a href="#">Sữa Tươi</a></li>
+                                <li><a href="#">Sữa Hạt - Sữa Đậu</a></li>
+                                <li><a href="#">Sữa Bột</a></li>
+                            </div>
+                            <div class="submenu" id="submenu-fruit">
+                                <li><a href="#">Rau Lá</a></li>
+                                <li><a href="#">Củ</a></li>
+                                <li><a href="#">Quả</a></li>
+                            </div>
+                            <div class="submenu" id="submenu-wash">
+                                <li><a href="#">Nước Giặt</a></li>
+                                <li><a href="#">Nước Xả</a></li>
+                                <li><a href="#">Nước Rửa Chén</a></li>
+                                <li><a href="#">Bình Xịt Côn Trùng</a></li>
+                                <li><a href="#">Nước Lau Sàn - Lau Kính</a></li>
+                                <li><a href="#">Nước Tẩy Rửa</a></li>
+                            </div>
+                            <div class="submenu" id="submenu-personalCare">
+                                <li><a href="#">Chăm Sóc Răng Miệng</a></li>
+                                <li><a href="#">Chăm Sóc Da</a></li>
+                                <li><a href="#">Chăm Sóc Phụ Nữ</a></li>
+                                <li><a href="#">Khăn Giấy, Khăn Ướt</a></li>
+                                <li><a href="#">Chăm Sóc Cá Nhân KhácKhác</a></li>
+                            </div>
+                            <div class="submenu" id="submenu-meat">
+                                <li><a href="#">Thịt</a></li>
+                                <li><a href="#">Hải Sản</a></li>
+                            </div>
+                            <div class="submenu" id="submenu-drink">
+                                <li><a href="#">Đồ Uống Có Cồn</a></li>
+                                <li><a href="#">Nước Ngọt</a></li>
+                                <li><a href="#">Nước Lọc Các Loại</a></li>
+                                <li><a href="#">Cà Phê</a></li>
+                            </div>
+                            <div class="submenu" id="submenu-fastFood">
+                                <li><a href="#">Mì</a></li>
+                                <li><a href="#">Miến</a></li>
+                                <li><a href="#">Cháo</a></li>
+                                <li><a href="#">Phở</a></li>
+                                <li><a href="#">Bún</a></li>
+                            </div>
+                            <div class="submenu" id="submenu-dryFood">
+                                <li><a href="#">Gạo</a></li>
+                                <li><a href="#">Ngũ Cốc</a></li>
+                                <li><a href="#">Thực Phẩm Đóng Hộp</a></li>
+                                <li><a href="#">Bột Các Loại</a></li>
+                            </div>
+                            <div class="submenu" id="submenu-giaVi">
+                                <li><a href="#">Dầu Ăn</a></li>
+                                <li><a href="#">Nước Mắm</a></li>
+                                <li><a href="#">Nước Tương</a></li>
+                                <li><a href="#">Đường</a></li>
+                                <li><a href="#">Hạt Nêm</a></li>
+                                <li><a href="#">Các Gia Vị Khác</a></li>
+                            </div>
+                            <div class="submenu" id="submenu-houseItems">
+                                <li><a href="#">Đồ Dùng Phòng Ngủ</a></li>
+                                <li><a href="#">Đồ Dùng Nhà Bếp</a></li>
+                                <li><a href="#">Đồ Dùng Trong Nhà</a></li>
+                                <li><a href="#">Dụng Cụ Sửa Chữa</a></li>
+                                <li><a href="#">Thiết Bị Dùng Điện Trong Nhà</a></li>
+                            </div>
+                            <div class="submenu" id="submenu-babyCare">
+                                <li><a href="#">Sữa Bột - Sữa Dinh Dưỡng</a></li>
+                                <li><a href="#">Tã - Bỉm</a></li>
+                                <li><a href="#">Sữa Tắm, Gội Cho Bé</a></li>
+                                <li><a href="#">Chăm Sóc Cá Nhân Cho Bé</a></li>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Tên sản phẩm</th>
+                                    <th>
+                                        <div class="sort-container">
+                                            Giá nhập
+                                            <div class="sort-buttons">
+                                                <button>&#9650;</button>
+                                                <button>&#9660;</button>
+                                            </div>
+                                        </div>
+                                    </th>
+                                    <th>
+                                        <div class="sort-container">
+                                            Giá bán
+                                            <div class="sort-buttons">
+                                                <button>&#9650;</button>
+                                                <button>&#9660;</button>
+                                            </div>
+                                        </div>
+                                    </th>
+                                    <th>
+                                        <div class="sort-container">
+                                            Tồn kho
+                                            <div class="sort-buttons">
+                                                <button>&#9650;</button>
+                                                <button>&#9660;</button>
+                                            </div>
+                                        </div>
+                                    </th>
+                                    <th>
+                                        <div class="sort-container">
+                                            Hạn sử dụng
+                                            <div class="sort-buttons">
+                                                <button>&#9650;</button>
+                                                <button>&#9660;</button>
+                                            </div>
+                                        </div>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Nước mắm nam ngư 900ml</td>
+                                    <td class="price-in">60.000đ</td>
+                                    <td class="price-out">64.000đ</td>
+                                    <td class="stock">50</td>
+                                    <td class="date">23/03/2026</td>
+                                </tr>
+                                <tr>
+                                    <td>Nước mắm nam ngư 900ml</td>
+                                    <td class="price-in">60.000đ</td>
+                                    <td class="price-out">64.000đ</td>
+                                    <td class="stock">50</td>
+                                    <td class="date">23/03/2026</td>
+                                </tr>
+                                <tr>
+                                    <td>Nước mắm nam ngư 900ml</td>
+                                    <td class="price-in">60.000đ</td>
+                                    <td class="price-out">64.000đ</td>
+                                    <td class="stock">50</td>
+                                    <td class="date">23/03/2026</td>
+                                </tr>
+                                <tr>
+                                    <td>Nước mắm nam ngư 900ml</td>
+                                    <td class="price-in">60.000đ</td>
+                                    <td class="price-out">64.000đ</td>
+                                    <td class="stock">50</td>
+                                    <td class="date">23/03/2026</td>
+                                </tr>
+                                <tr>
+                                    <td>Nước mắm nam ngư 900ml</td>
+                                    <td class="price-in">60.000đ</td>
+                                    <td class="price-out">64.000đ</td>
+                                    <td class="stock">50</td>
+                                    <td class="date">23/03/2026</td>
+                                </tr>
+                                <tr>
+                                    <td>Nước mắm nam ngư 900ml</td>
+                                    <td class="price-in">60.000đ</td>
+                                    <td class="price-out">64.000đ</td>
+                                    <td class="stock">50</td>
+                                    <td class="date">23/03/2026</td>
+                                </tr>
+                                <tr>
+                                    <td>Nước mắm nam ngư 900ml</td>
+                                    <td class="price-in">60.000đ</td>
+                                    <td class="price-out">64.000đ</td>
+                                    <td class="stock">50</td>
+                                    <td class="date">23/03/2026</td>
+                                </tr>
+                                <tr>
+                                    <td>Nước mắm nam ngư 900ml</td>
+                                    <td class="price-in">60.000đ</td>
+                                    <td class="price-out">64.000đ</td>
+                                    <td class="stock">50</td>
+                                    <td class="date">23/03/2026</td>
+                                </tr>
+                                <tr>
+                                    <td>Nước mắm nam ngư 900ml</td>
+                                    <td class="price-in">60.000đ</td>
+                                    <td class="price-out">64.000đ</td>
+                                    <td class="stock">50</td>
+                                    <td class="date">23/03/2026</td>
+                                </tr>
+                                <tr>
+                                    <td>Nước mắm nam ngư 900ml</td>
+                                    <td class="price-in">60.000đ</td>
+                                    <td class="price-out">64.000đ</td>
+                                    <td class="stock">50</td>
+                                    <td class="date">23/03/2026</td>
+                                </tr>
+                                <tr>
+                                    <td>Nước mắm nam ngư 900ml</td>
+                                    <td class="price-in">60.000đ</td>
+                                    <td class="price-out">64.000đ</td>
+                                    <td class="stock">50</td>
+                                    <td class="date">23/03/2026</td>
+                                </tr>
+                                <tr>
+                                    <td>Nước mắm nam ngư 900ml</td>
+                                    <td class="price-in">60.000đ</td>
+                                    <td class="price-out">64.000đ</td>
+                                    <td class="stock">50</td>
+                                    <td class="date">23/03/2026</td>
+                                </tr>
+                                <tr>
+                                    <td>Nước mắm nam ngư 900ml</td>
+                                    <td class="price-in">60.000đ</td>
+                                    <td class="price-out">64.000đ</td>
+                                    <td class="stock">50</td>
+                                    <td class="date">23/03/2026</td>
+                                </tr>
+                                <tr>
+                                    <td>Nước mắm nam ngư 900ml</td>
+                                    <td class="price-in">60.000đ</td>
+                                    <td class="price-out">64.000đ</td>
+                                    <td class="stock">50</td>
+                                    <td class="date">23/03/2026</td>
+                                </tr>
+                                <tr>
+                                    <td>Nước mắm nam ngư 900ml</td>
+                                    <td class="price-in">60.000đ</td>
+                                    <td class="price-out">64.000đ</td>
+                                    <td class="stock">50</td>
+                                    <td class="date">23/03/2026</td>
+                                </tr>
+                                <tr>
+                                    <td>Nước mắm nam ngư 900ml</td>
+                                    <td class="price-in">60.000đ</td>
+                                    <td class="price-out">64.000đ</td>
+                                    <td class="stock">50</td>
+                                    <td class="date">23/03/2026</td>
+                                </tr>
+                                <tr>
+                                    <td>Nước mắm nam ngư 900ml</td>
+                                    <td class="price-in">60.000đ</td>
+                                    <td class="price-out">64.000đ</td>
+                                    <td class="stock">50</td>
+                                    <td class="date">23/03/2026</td>
+                                </tr>
+                                <tr>
+                                    <td>Nước mắm nam ngư 900ml</td>
+                                    <td class="price-in">60.000đ</td>
+                                    <td class="price-out">64.000đ</td>
+                                    <td class="stock">50</td>
+                                    <td class="date">23/03/2026</td>
+                                </tr>
+                                <tr>
+                                    <td>Nước mắm nam ngư 900ml</td>
+                                    <td class="price-in">60.000đ</td>
+                                    <td class="price-out">64.000đ</td>
+                                    <td class="stock">50</td>
+                                    <td class="date">23/03/2026</td>
+                                </tr>
+                                <tr>
+                                    <td>Nước mắm nam ngư 900ml</td>
+                                    <td class="price-in">60.000đ</td>
+                                    <td class="price-out">64.000đ</td>
+                                    <td class="stock">50</td>
+                                    <td class="date">23/03/2026</td>
+                                </tr>
+                                <tr>
+                                    <td>Nước mắm nam ngư 900ml</td>
+                                    <td class="price-in">60.000đ</td>
+                                    <td class="price-out">64.000đ</td>
+                                    <td class="stock">50</td>
+                                    <td class="date">23/03/2026</td>
+                                </tr>
+                                <tr>
+                                    <td>Nước mắm nam ngư 900ml</td>
+                                    <td class="price-in">60.000đ</td>
+                                    <td class="price-out">64.000đ</td>
+                                    <td class="stock">50</td>
+                                    <td class="date">23/03/2026</td>
+                                </tr>
+                                <tr>
+                                    <td>Nước mắm nam ngư 900ml</td>
+                                    <td class="price-in">60.000đ</td>
+                                    <td class="price-out">64.000đ</td>
+                                    <td class="stock">50</td>
+                                    <td class="date">23/03/2026</td>
+                                </tr>
+                                <tr>
+                                    <td>Nước mắm nam ngư 900ml</td>
+                                    <td class="price-in">60.000đ</td>
+                                    <td class="price-out">64.000đ</td>
+                                    <td class="stock">50</td>
+                                    <td class="date">23/03/2026</td>
+                                </tr>
+                                <tr>
+                                    <td>Nước mắm nam ngư 900ml</td>
+                                    <td class="price-in">60.000đ</td>
+                                    <td class="price-out">64.000đ</td>
+                                    <td class="stock">50</td>
+                                    <td class="date">23/03/2026</td>
+                                </tr>
+                                <tr>
+                                    <td>Nước mắm nam ngư 900ml</td>
+                                    <td class="price-in">60.000đ</td>
+                                    <td class="price-out">64.000đ</td>
+                                    <td class="stock">50</td>
+                                    <td class="date">23/03/2026</td>
+                                </tr>
+                                <tr>
+                                    <td>Nước mắm nam ngư 900ml</td>
+                                    <td class="price-in">60.000đ</td>
+                                    <td class="price-out">64.000đ</td>
+                                    <td class="stock">50</td>
+                                    <td class="date">23/03/2026</td>
+                                </tr>
+                                <tr>
+                                    <td>Nước mắm nam ngư 900ml</td>
+                                    <td class="price-in">60.000đ</td>
+                                    <td class="price-out">64.000đ</td>
+                                    <td class="stock">50</td>
+                                    <td class="date">23/03/2026</td>
+                                </tr>
+                                <tr>
+                                    <td>Nước mắm nam ngư 900ml</td>
+                                    <td class="price-in">60.000đ</td>
+                                    <td class="price-out">64.000đ</td>
+                                    <td class="stock">50</td>
+                                    <td class="date">23/03/2026</td>
+                                </tr>
+                                <tr>
+                                    <td>Nước mắm nam ngư 900ml</td>
+                                    <td class="price-in">60.000đ</td>
+                                    <td class="price-out">64.000đ</td>
+                                    <td class="stock">50</td>
+                                    <td class="date">23/03/2026</td>
+                                </tr>
+                                <tr>
+                                    <td>Nước mắm nam ngư 900ml</td>
+                                    <td class="price-in">60.000đ</td>
+                                    <td class="price-out">64.000đ</td>
+                                    <td class="stock">50</td>
+                                    <td class="date">23/03/2026</td>
+                                </tr>
+                                <tr>
+                                    <td>Nước mắm nam ngư 900ml</td>
+                                    <td class="price-in">60.000đ</td>
+                                    <td class="price-out">64.000đ</td>
+                                    <td class="stock">50</td>
+                                    <td class="date">23/03/2026</td>
+                                </tr>
+                                <tr>
+                                    <td>Nước mắm nam ngư 900ml</td>
+                                    <td class="price-in">60.000đ</td>
+                                    <td class="price-out">64.000đ</td>
+                                    <td class="stock">50</td>
+                                    <td class="date">23/03/2026</td>
+                                </tr>
+                                <tr>
+                                    <td>Nước mắm nam ngư 900ml</td>
+                                    <td class="price-in">60.000đ</td>
+                                    <td class="price-out">64.000đ</td>
+                                    <td class="stock">50</td>
+                                    <td class="date">23/03/2026</td>
+                                </tr>
+                                <tr>
+                                    <td>Nước mắm nam ngư 900ml</td>
+                                    <td class="price-in">60.000đ</td>
+                                    <td class="price-out">64.000đ</td>
+                                    <td class="stock">50</td>
+                                    <td class="date">23/03/2026</td>
+                                </tr>
+                                <tr>
+                                    <td>Nước mắm nam ngư 900ml</td>
+                                    <td class="price-in">60.000đ</td>
+                                    <td class="price-out">64.000đ</td>
+                                    <td class="stock">50</td>
+                                    <td class="date">23/03/2026</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

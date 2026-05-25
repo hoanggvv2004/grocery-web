@@ -1,0 +1,368 @@
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+.header {
+    width:100%;
+    height: 100px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background-color: #ec211f;
+    padding: 0px 10px;
+    color: white;
+    display: flex;
+    z-index: 1000; 
+}
+
+body {
+    background-color: #f7f7f7;
+    margin: 0; 
+    padding: 0;
+}
+
+.container {
+    max-width: 1300px; 
+    margin: 0 auto; 
+    width: 100%; 
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    background: white;
+    border-radius: 10px;
+    padding: 5px;
+    width: 300px; 
+    height: 50px;
+    box-sizing: border-box; 
+    overflow: hidden; 
+}
+
+.search-bar input {
+    flex: 1;
+    border: none;
+    outline: none;
+    padding: 10px;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+.search-bar button {
+    width: 50px;
+    height: 100%;
+    background-color: #ec211f;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    box-sizing: border-box;
+    flex-shrink: 0; 
+}
+    
+button{
+    width: 50px;
+    padding: 1px;
+    background-color: #ec211f;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.cart, .auth-links { 
+    display: flex;
+    align-items: center;
+}
+
+.cart a {
+    color: white; 
+    text-decoration: none; 
+}
+
+.cart img {
+    width: 60px;
+    height: 60px;
+    margin-right: 5px;
+}
+
+.auth-links a {
+    color: white;
+    text-decoration: none;
+    margin: 0 10px;
+}
+
+.auth-links a:hover {
+    text-decoration: underline;
+}
+
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    right: 0;
+    background-color: white;
+    min-width: 160px;
+    box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+    padding: 10px 0;
+    z-index: 999;
+    border-radius: 4px;
+    margin-top: 5px;
+}
+
+.dropdown-menu li {
+    padding: 8px 16px;
+    list-style: none;
+}
+
+.dropdown-menu li a {
+    color: black;
+    text-decoration: none;
+    display: block;
+    white-space: nowrap;
+}
+
+.dropdown-menu li a:hover {
+    color: #ec211f;
+}
+
+.dropdown.show .dropdown-menu {
+    display: block;
+}
+.loading-indicator {
+    text-align: center;
+    padding: 20px;
+    color: #666;
+}
+.error-message {
+    color: red;
+    text-align: center;
+    padding: 20px;
+}
+.no-products {
+    text-align: center;
+    padding: 20px;
+    color: #666;
+}
+.product-image {
+    background: #f0f0f0;
+    object-fit: cover;
+    min-height: 200px;
+    max-width: 100%;
+}
+
+.footer {
+    width: 100%;
+    margin-top: 10px;
+    border-top: 2px solid red;
+    background-color: white;
+}
+
+.footer-top{
+    margin: 0 auto;
+    max-width: 1300px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap:100px;
+}
+
+.footer-top img {
+    max-height: 50px; /* Điều chỉnh kích thước icon */
+    margin-right: 10px;
+}
+
+.footer-top p {
+    color: brown;
+    font-size: 14px;
+    font-weight: bold;
+}
+.footer-top-frame{
+    display:flex;
+    gap: 10px;
+    justify-content: space-between;
+    align-items: center;    
+}
+
+.footer-bottom {
+    padding: 20px 60px;
+    background-color: #d63b2a;
+    color: white;
+}
+
+.footer-info h3 {
+    margin-bottom: 10px;
+    font-size: 18px;
+}
+
+.footer-info p {
+    margin: 5px 0;
+}
+
+.footer-contact {
+    text-align: center;
+}
+
+.social-icons img {
+    width: 50px;
+    height: 50px;
+    margin: 5px;
+    cursor: pointer;
+}
+
+.footer-container{
+    max-width: 1300px;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    
+}
+@media (max-width: 768px) {
+body {
+font-size: 16px;
+padding: 10px;
+}
+nav ul {
+flex-direction: column;
+align-items: center;
+}
+.card, .content, .section {
+width: 90% !important;
+margin: 10px auto;
+}
+}
+
+@media (max-width: 768px) {
+body {
+font-size: 14px;
+padding: 5px;
+}
+
+header, nav, .search-bar, .section {
+padding: 5px;
+}
+
+nav ul {
+flex-direction: column;
+align-items: stretch;
+padding: 0;
+}
+
+.card, .product {
+width: 285px !important;
+margin: 1%;
+vertical-align: top;
+}
+
+.card img, .product img {
+width: 100%;
+height: auto;
+}
+
+.button, .btn, .action-button {
+font-size: 12px;
+padding: 4px 6px;
+}
+
+.search-bar input, .search-bar button {
+font-size: 14px;
+padding: 6px;
+}
+
+/* Nếu có các nút con, gom vào phần tìm kiếm */
+.sub-buttons {
+display: none;
+}
+
+.search-bar::after {
+content: '⋮'; /* icon menu */
+font-size: 20px;
+padding-left: 10px;
+}
+
+.product-card {
+    width: calc(50% - 20px);
+    margin: 10px;
+}
+    
+.product-image {
+    height: 150px;
+}
+    
+.product-name {
+    font-size: 14px;
+    height: 35px;
+}
+    
+.product-price {
+    font-size: 16px;
+}
+    
+.add-to-cart-btn {
+    padding: 8px 12px;
+    font-size: 13px;
+}
+}
+
+@media (max-width: 480px) {
+    .product-card {
+        width: calc(100% - 20px);
+    }
+}
+.change-password-container {
+    max-width: 500px;
+    margin: 150px auto 50px auto; /* tránh đè header */
+    padding: 30px;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.change-password-container h2 {
+    color: #ec211f;
+    text-align: center;
+    margin-bottom: 20px;
+}
+.change-password-container label {
+    font-weight: bold;
+    display: block;
+    margin-top: 10px;
+}
+.change-password-container input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+}
+.change-password-container button {
+    margin-top: 20px;
+    width: 100%;
+    padding: 10px;
+    background-color: #ec211f;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.change-password-container button:hover {
+    background-color: #d41c1a;
+}
+#message {
+    margin-top: 15px;
+    text-align: center;
+    font-weight: bold;
+}

@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> H Market</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        .header {
+            width:100%;
+            height: 100px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background-color: #ec211f;
+            padding: 0px 10px;
+            color: white;
+            display: flex;
+            z-index: 1000; 
+        }
+
+        body {
+            background-color: #f7f7f7;
+            margin: 0; 
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1300px; 
+            margin: 0 auto; 
+            width: 100%; 
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background: white;
+            border-radius: 10px;
+            padding: 5px 5px;
+            width: 30%;
+            height: 50px;
+        }
+
+        .search-bar input {
+            border: none;
+            outline: none;
+            width: 325px;
+            padding: 5px;
+        }    
+        button {
+            width: 50px;
+            padding: 1px;
+            background-color: #ec211f;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .cart, .auth-links { 
+            display: flex;
+            align-items: center;
+        }
+
+        .cart a {
+            color: white; 
+            text-decoration: none; 
+        }
+
+        .cart img {
+            width: 60px;
+            height: 60px;
+            margin-right: 5px;
+        }
+
+        .auth-links a {
+            color: white;
+            margin: 20px;
+        }
+
+        .frame {
+            width: 100%;
+            height:30px;
+            background-color: #f1f0f1;
+            position: fixed; 
+            top: 100px; 
+            left: 0;
+            z-index: 999;
+            padding: 6px;
+            border-bottom: 2px solid gray;
+        }
+
+        .frame a{
+            text-decoration: none;
+            max-width: 1300px;
+            color: black;
+            font-weight: bold;
+            margin: 0 auto; 
+            width: 100%; 
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .menu-main {
+            max-width: 1300px;
+            margin: 0 auto;
+            top: 136px;
+            left: 0;
+            list-style: none;
+            display: none; 
+            align-items: flex-start;
+            z-index: 998; 
+
+        }
+
+        .menu-wrapper {
+            display: flex; /* Đảm bảo menu chính và submenu hiển thị ngang hàng */
+        }
+        .menu-container{
+            width:350px;
+            background: white;
+            box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+            border: 1px solid #ddd;
+        }
+
+        .menu-main li {
+            border-bottom: 1px solid #ddd;
+            max-width: 1300px;
+            margin: 0 auto;
+            display: block;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .menu-main li a {
+            display: block;
+            padding: 10px;
+            text-decoration: none;
+            color: black;
+            cursor: pointer;
+        }
+
+        .menu-main li a:hover {
+            background: #ec211f;
+            color: white;
+        }
+
+        .submenu {
+            display: none;
+            width: 250px;
+            border: 1px solid #ddd;
+            background: white;
+            list-style: none;
+            margin-left: 20px;
+        }
+        .submenu li {
+            border-bottom: 1px solid #ddd;
+            cursor: pointer;
+        }
+        .submenu li a {
+            padding: 10px;
+            text-decoration: none;
+            display: block;
+        }
+
+        .submenu li a:hover {
+            background: #ec211f;
+            color: white;
+        }
+
+        .home {
+            background-color: #f7f7f7;
+            margin: 0 auto;
+            width: 1300px;
+            margin-top: 135px; 
+            margin-bottom: 5px;
+        }
+        
+        .product-card {
+            max-width: 1300px;
+            border: 1px solid #ffffff;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            background-color: #ffffff;
+        }
+
+        .product-container {
+            max-width: 1300px; 
+            margin: 0 auto; 
+            width: 100%; 
+            display: flex;
+            justify-content: space-between;
+            padding: 5px;
+        }
+
+        .product-image {
+            width: 45%; 
+            text-align: center;
+            margin-right: 10px;
+        }
+
+        .product-image img {
+            width: 100%;
+            border-radius: 5px;
+        }
+
+        .product-info {
+            width: 60%; 
+        }
+
+        .product-title {
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        .id-product {
+            color: gray;
+            font-size: 14px;
+        }
+
+        .price-container {
+            border-top: 1px solid #ddd;
+            border-bottom: 1px solid #ddd;
+            padding: 10px 0;
+            margin: 10px 0;
+        }
+
+        .price {
+            color: #ec211f;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .status {
+            font-weight: bold;
+        }
+
+        .in-stock {
+            color: green;
+        }
+
+        .shipping-info {
+            background: #f7f7f7;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+
+        .selection p {
+            margin-bottom: 5px;
+        }
+
+        .select-btn {
+            background: #ec211f;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .quantity {
+            margin-top: 10px;
+        }
+
+        .qty-btn {
+            background: #ec211f;
+            color: white;
+            border: none;
+            padding: 5px;
+            width: 30px;
+            cursor: pointer;
+        }
+
+        #quantity {
+            width: 40px;
+            text-align: center;
+            margin: 0 5px;
+        }
+        .add-to-cart {
+            background-color: #ec211f;
+            color: white;
+            padding: 10px;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+            border-radius: 5px;
+        }
+        .info-container {
+            display: flex;
+            max-width: 1300px;
+            margin: 20px auto;
+            padding: 20px;
+            border-radius: 10px;
+            background-color: #ffffff;
+            box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        .left {
+            width: 45%;
+            padding-right: 20px;
+            border-right: 1px solid #ddd;
+        }
+        .right {
+            width: 60%;
+            padding-left: 20px;
+        }
+        h2 {
+            color: #000;
+        }
+        .bold {
+            font-weight: bold;
+        }
+        ul {
+            padding-left: 20px;
+        }
+        li {
+            margin-bottom: 5px;
+        }
+        .footer {
+            width: 100%;
+            margin-top: 10px;
+            border-top: 2px solid red;
+            background-color: white;
+        }
+
+        .footer-top{
+            margin: 0 auto;
+            max-width: 1300px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap:100px;
+        }
+
+        .footer-top img {
+            max-height: 50px; /* Điều chỉnh kích thước icon */
+            margin-right: 10px;
+        }
+
+        .footer-top p {
+            color: brown;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        .footer-top-frame{
+            display:flex;
+            gap: 10px;
+            justify-content: space-between;
+            align-items: center;    
+        }
+        
+        .footer-bottom {
+            padding: 20px 60px;
+            background-color: #d63b2a;
+            color: white;
+        }
+
+        .footer-info h3 {
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .footer-info p {
+            margin: 5px 0;
+        }
+
+        .footer-contact {
+            text-align: center;
+        }
+
+        .social-icons img {
+            width: 50px;
+            height: 50px;
+            margin: 5px;
+            cursor: pointer;
+        }
+
+        .footer-container{
+            max-width: 1300px;
+            width: 100%;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            
+        }
+
+        .my-comment {
+            border-left: 4px solid #ec211f !important;
+        }
+
+        .comment-item {
+            transition: all 0.3s ease;
+        }
+
+        .comment-item:hover {
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transform: translateY(-1px);
+        }
+
+        .comment-author {
+            color: #ec211f !important;
+        }
+
+        .comment-date {
+            font-style: italic;
+        }
+
+        .comment-text {
+            word-wrap: break-word;
+            white-space: pre-wrap;
+        }
+
+        #comment-input:focus {
+            outline: none;
+            border-color: #ec211f;
+            box-shadow: 0 0 0 2px rgba(236, 33, 31, 0.2);
+        }
+
+        #submit-comment-btn:hover {
+            background-color: #d41b1b !important;
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        #comment-count {
+            background-color: #f0f0f0;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+        }
+    </style>
+    <script>
+        function toggleMenu() {
+            var menu = document.getElementById("menu");
+            if (menu.style.display === "block") {
+                menu.style.display = "none";
+            } else {
+                menu.style.display = "block";
+            }
+        }
+    
+        // Ẩn menu khi click ra ngoài
+        document.addEventListener("click", function(event) {
+            var menu = document.getElementById("menu");
+            var frame = document.querySelector(".frame");
+    
+            if (!menu.contains(event.target) && !frame.contains(event.target)) {
+                menu.style.display = "none";
+            }
+        });
+
+        function showSubMenu(id) {
+            // Ẩn tất cả menu con trước khi hiển thị menu con mới
+            var submenus = document.querySelectorAll('.submenu');
+            submenus.forEach(menu => menu.style.display = 'none');
+
+            // Hiển thị menu con tương ứng
+            var submenu = document.getElementById(id);
+            if (submenu) {
+                submenu.style.display = 'block';
+            }
+        }
+
+        function hideSubMenu() {
+                var submenus = document.querySelectorAll('.submenu');
+                submenus.forEach(menu => menu.style.display = 'none');
+        }
+
+        function decreaseQuantity() {
+            let qty = document.getElementById("quantity");
+            if (parseInt(qty.value) > 1) {
+                qty.value = parseInt(qty.value) - 1;
+            }
+        }
+
+        function increaseQuantity() {
+            let qty = document.getElementById("quantity");
+            qty.value = parseInt(qty.value) + 1;
+        }
+    </script>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo"> 
+                <a href="trangchu.html">
+                    <img src="/data/logo/logotrangchu.png" alt="LogoTrangChu"  width="100" height="100">
+                </a>
+            </div>
+            <div class="search-bar">
+                <input type="text" placeholder="Tìm kiếm">
+                <button class="close-btn">
+                    <img src="/data/logo/sreach-logo.png" alt="SreachLogo" width="35" height="35">
+                </button>
+            </div>
+            <div class="cart">
+                <a href="#">
+                    <img src="/data/logo/cart.png" alt="Giỏ hàng">
+                </a>
+                <a href="#">Giỏ Hàng</a>
+            </div>
+            <div class="auth-links">
+                <a href="dangnhap.html">Đăng nhập</a> | <a href="dangki.html">Đăng ký</a>
+            </div>
+        </div>
+    </header>
+    <div class="frame">
+        <a href="javascript:void(0)" onclick="toggleMenu()">Danh mục sản phẩm</a>
+        <div class="menu-main" id="menu">
+            <div class="menu-wrapper">
+                <div class="menu-container">
+                    <li><a href="#" onclick="hideSubMenu(); return false;">Trứng - Đậu Hũ</a></li>
+                    <li><a href="#" onclick="showSubMenu('submenu-milk'); return false;">Sữa</a></li>
+                    <li><a href="#" onclick="showSubMenu('submenu-fruit'); return false;">Rau - Củ - Quả</a></li>
+                    <li><a href="#" onclick="showSubMenu('submenu-wash'); return false;">Nước Giặt, Tẩy Rửa</a></li>
+                    <li><a href="#" onclick="showSubMenu('submenu-personalCare'); return false;">Đồ Chăm Sóc Cá Nhân</a></li>
+                    <li><a href="#" onclick="showSubMenu('submenu-meat'); return false;">Thịt</a></li>
+                    <li><a href="#" onclick="showSubMenu('submenu-drink'); return false;">Đồ Uống</a></li>
+                    <li><a href="#" onclick="showSubMenu('submenu-fastFood'); return false;">Thực Phẩm Ăn Liền</a></li>
+                    <li><a href="#" onclick="showSubMenu('submenu-dryFood'); return false;">Thực Phẩm Khô</a></li>
+                    <li><a href="#" onclick="showSubMenu('submenu-giaVi'); return false;">Gia Vị</a></li>
+                    <li><a href="#" onclick="showSubMenu('submenu-houseItems'); return false;">Đồ Gia Dụng</a></li>
+                    <li><a href="#" onclick="showSubMenu('submenu-houseItems'); return false;">Chăm Sóc Bé</a></li>
+                    <li><a href="#" onclick="hideSubMenu(); return false;">Đồ Chơi</a></li>
+                </div>   
+                <div class="submenu" id="submenu-milk">
+                    <li><a href="#">Sữa Tươi</a></li>
+                    <li><a href="#">Sữa Hạt - Sữa Đậu</a></li>
+                    <li><a href="#">Sữa Bột</a></li>
+                </div>
+                <div class="submenu" id="submenu-fruit">
+                    <li><a href="#">Rau Lá</a></li>
+                    <li><a href="#">Củ</a></li>
+                    <li><a href="#">Quả</a></li>
+                </div>
+                <div class="submenu" id="submenu-wash">
+                    <li><a href="#">Nước Giặt</a></li>
+                    <li><a href="#">Nước Xả</a></li>
+                    <li><a href="#">Nước Rửa Chén</a></li>
+                    <li><a href="#">Bình Xịt Côn Trùng</a></li>
+                    <li><a href="#">Nước Lau Sàn - Lau Kính</a></li>
+                    <li><a href="#">Nước Tẩy Rửa</a></li>
+                </div>
+                <div class="submenu" id="submenu-personalCare">
+                    <li><a href="#">Chăm Sóc Răng Miệng</a></li>
+                    <li><a href="#">Chăm Sóc Da</a></li>
+                    <li><a href="#">Chăm Sóc Phụ Nữ</a></li>
+                    <li><a href="#">Khăn Giấy, Khăn Ướt</a></li>
+                    <li><a href="#">Chăm Sóc Cá Nhân KhácKhác</a></li>
+                </div>
+                <div class="submenu" id="submenu-meat">
+                    <li><a href="#">Thịt</a></li>
+                    <li><a href="#">Hải Sản</a></li>
+                </div>
+                <div class="submenu" id="submenu-drink">
+                    <li><a href="#">Đồ Uống Có Cồn</a></li>
+                    <li><a href="#">Nước Ngọt</a></li>
+                    <li><a href="#">Nước Lọc Các Loại</a></li>
+                    <li><a href="#">Cà Phê</a></li>
+                </div>
+                <div class="submenu" id="submenu-fastFood">
+                    <li><a href="#">Mì</a></li>
+                    <li><a href="#">Miến</a></li>
+                    <li><a href="#">Cháo</a></li>
+                    <li><a href="#">Phở</a></li>
+                    <li><a href="#">Bún</a></li>
+                </div>
+                <div class="submenu" id="submenu-dryFood">
+                    <li><a href="#">Gạo</a></li>
+                    <li><a href="#">Ngũ Cốc</a></li>
+                    <li><a href="#">Thực Phẩm Đóng Hộp</a></li>
+                    <li><a href="#">Bột Các Loại</a></li>
+                </div>
+                <div class="submenu" id="submenu-giaVi">
+                    <li><a href="#">Dầu Ăn</a></li>
+                    <li><a href="#">Nước Mắm</a></li>
+                    <li><a href="#">Nước Tương</a></li>
+                    <li><a href="#">Đường</a></li>
+                    <li><a href="#">Hạt Nêm</a></li>
+                    <li><a href="#">Các Gia Vị Khác</a></li>
+                </div>
+                <div class="submenu" id="submenu-houseItems">
+                    <li><a href="#">Đồ Dùng Phòng Ngủ</a></li>
+                    <li><a href="#">Đồ Dùng Nhà Bếp</a></li>
+                    <li><a href="#">Đồ Dùng Trong Nhà</a></li>
+                    <li><a href="#">Dụng Cụ Sửa Chữa</a></li>
+                    <li><a href="#">Thiết Bị Dùng Điện Trong Nhà</a></li>
+                </div>
+                <div class="submenu" id="submenu-babyCare">
+                    <li><a href="#">Sữa Bột - Sữa Dinh Dưỡng</a></li>
+                    <li><a href="#">Tã - Bỉm</a></li>
+                    <li><a href="#">Sữa Tắm, Gội Cho Bé</a></li>
+                    <li><a href="#">Chăm Sóc Cá Nhân Cho Bé</a></li>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="home">
+        <p> Trang chủ / Nước mắm nam ngư 900ml</p>
+        <div class="product-card">
+            <div class="product-container">
+                <div class="product-image">
+                    <img src="/data/giavi/nuoc-mam-nam-ngu-10-do-dam-chai-900ml.jpg" alt="Nước mắm nam ngư">
+                </div>
+                <div class="product-info">
+                    <h2 class="product-title">Nước mắm nam ngư 900ml</h2>
+                    <p class="id-product">Mã sản phẩm: 000001</p>
+                    <div class="price-container">
+                        <p class="price">Giá: <span>65.000đ</span></p>
+                    </div>
+                    <p class="status">Tình trạng: <span class="in-stock">Còn hàng</span></p>
+                    <div class="shipping-info">
+                        <p>Miễn phí giao hàng cho đơn từ 300.000đ.</p>
+                        <p>Giao hàng trong 2 giờ.</p>
+                    </div>
+                    <div class="selection">
+                        <p>Chọn loại:</p>
+                        <button class="select-btn">Chai</button>
+                    </div>
+                    <div class="quantity">
+                        <p>Số lượng:</p>
+                        <button class="qty-btn" onclick="decreaseQuantity()">-</button>
+                        <input type="text" id="quantity" value="1">
+                        <button class="qty-btn" onclick="increaseQuantity()">+</button>
+                    </div>
+                    <button class="add-to-cart">Thêm vào giỏ hàng</button>
+                </div>
+            </div>
+        </div>
+        <div class="info-container" style="display: flex; align-items: flex-start; gap: 30px; margin-top: 20px;">
+            <div class="left" style="flex: 1;">
+                <div style="display: flex; align-items: center; gap: 20px; margin-bottom: 20px;">
+                    <h2 style="margin: 0;">Thông tin sản phẩm</h2>
+                </div>
+                <div class="product-description" style="line-height: 1.6; color: #333;">
+                    <!-- Mô tả sản phẩm sẽ được load từ API -->
+                </div>
+            </div>
+            <div class="right" style="flex: 1;">
+                <div style="display: flex; align-items: center; gap: 20px; margin-bottom: 20px;">
+                    <h2 style="margin: 0;">Bình luận sản phẩm</h2>
+                    <span id="comment-count" style="color: #666; font-size: 14px; background-color: #f0f0f0; padding: 4px 8px; border-radius: 12px;"></span>
+                </div>
+                <div id="comments-list" style="margin-bottom: 20px;">
+                    <!-- Danh sách bình luận sẽ được render ở đây -->
+                </div>
+                <div class="product-comments-section">
+                    <div id="comment-form-container" style="display: flex; flex-direction: column; gap: 12px; margin-top: 20px;">
+                        <textarea id="comment-input" placeholder="Nhập bình luận của bạn..." rows="4" style="width:100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; resize: vertical; font-family: inherit;"></textarea>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div id="comment-message" style="color: red; font-size: 14px;"></div>
+                            <button id="submit-comment-btn" style="height: 40px; width: 140px; background-color: #ec211f; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: bold;">Gửi bình luận</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer class="footer">
+        <div class="footer-top">
+            <div class="footer-top-frame">
+                <img src="/data/logo/free_shipping.png" alt="Free Shipping">
+                <p>Miễn phí giao hàng trong phạm vi 2km<br>Giao hàng siêu tốc</p>
+            </div>
+           <div class="footer-top-frame">
+                <img src="/data/logo/hang-chat-luong.png" alt="100% Chính Hãng">
+                <p>Hàng đảm bảo chính hãng</p>
+           </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-container">
+                <div class="footer-info">
+                    <h3>H Market</h3>
+                    <p>Địa chỉ: Xóm Cuốn Cờ, Xã Khôi Kỳ, Huyện Đại Từ, Tỉnh Thái Nguyên</p>
+                    <p>Số điện thoại: 0926858529</p>
+                    <p>Email: hoanggvv2004@gmail.com</p>
+                </div>
+                <div class="footer-contact">
+                    <p>Liên hệ với chúng tôi</p>
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/hwangvis.204" target="_blank">
+                            <img src="/data/logo/Facebook_Logo.png" alt="Facebook">
+                        </a>
+                        <a href="https://zalo.me/0926858529" target="_blank">
+                            <img src="/data/logo/zalo-icon.png" alt="Zalo">
+                        </a>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        let currentUser = null;
+        const productId = 1; // ID sản phẩm mẫu
+
+        function toggleMenu() {
+            var menu = document.getElementById("menu");
+            menu.style.display = menu.style.display === "block" ? "none" : "block";
+        }
+
+        function showSubMenu(id) {
+            var submenus = document.querySelectorAll('.submenu');
+            submenus.forEach(menu => menu.style.display = 'none');
+            var submenu = document.getElementById(id);
+            if (submenu) {
+                submenu.style.display = 'block';
+            }
+        }
+
+        function hideSubMenu() {
+            var submenus = document.querySelectorAll('.submenu');
+            submenus.forEach(menu => menu.style.display = 'none');
+        }
+
+        function decreaseQuantity() {
+            let qty = document.getElementById("quantity");
+            if (parseInt(qty.value) > 1) {
+                qty.value = parseInt(qty.value) - 1;
+            }
+        }
+
+        function increaseQuantity() {
+            let qty = document.getElementById("quantity");
+            qty.value = parseInt(qty.value) + 1;
+        }
+
+        function fetchCurrentUser() {
+            return $.ajax({
+                url: '/api/user/current',
+                method: 'GET',
+                success: function(user) {
+                    currentUser = user;
+                },
+                error: function() {
+                    currentUser = null;
+                }
+            });
+        }
+
+        // Hàm render danh sách bình luận
+        function loadComments() {
+            $.ajax({
+                url: '/api/reviews/product/' + productId,
+                method: 'GET',
+                success: function(comments) {
+                    let html = '';
+                    if (comments.length === 0) {
+                        html = '<p style="color: #666; font-style: italic; text-align: center; padding: 20px;">Chưa có bình luận nào cho sản phẩm này.</p>';
+                    } else {
+                        comments.forEach(function(cmt) {
+                            const isMine = currentUser && (cmt.reviewerName === currentUser.fullname);
+                            const formattedDate = cmt.reviewDate ? new Date(cmt.reviewDate).toLocaleString('vi-VN', {
+                                year: 'numeric',
+                                month: '2-digit',
+                                day: '2-digit',
+                                hour: '2-digit',
+                                minute: '2-digit'
+                            }) : '';
+                            
+                            html += `
+                                <div class="comment-item${isMine ? ' my-comment' : ''}" style="border: 1px solid #e0e0e0; border-radius: 8px; padding: 15px; margin-bottom: 15px; background-color: ${isMine ? '#f8f9fa' : '#ffffff'};">
+                                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                                        <span class="comment-author" style="font-weight: bold; color: #ec211f; font-size: 14px;">${cmt.reviewerName || 'Ẩn danh'}</span>
+                                        <span class="comment-date" style="color: #666; font-size: 12px; font-style: italic;">${formattedDate}</span>
+                                    </div>
+                                    <div class="comment-text" style="color: #333; line-height: 1.5; font-size: 14px; word-wrap: break-word; white-space: pre-wrap;">${cmt.reviewText}</div>
+                                </div>
+                            `;
+                        });
+                    }
+                    $('#comments-list').html(html);
+                    
+                    // Cập nhật số lượng bình luận
+                    const commentCount = comments.length;
+                    $('#comment-count').text(`(${commentCount} bình luận)`);
+                },
+                error: function() {
+                    $('#comments-list').html('<p style="color: red; font-style: italic; text-align: center; padding: 20px;">Không thể tải bình luận. Vui lòng thử lại sau.</p>');
+                    $('#comment-count').text('(0 bình luận)');
+                }
+            });
+        }
+
+        // Gửi bình luận mới
+        $('#submit-comment-btn').click(function() {
+            const commentText = $('#comment-input').val().trim();
+            if (!commentText) {
+                $('#comment-message').text('Vui lòng nhập nội dung bình luận!');
+                return;
+            }
+            $('#comment-message').text('');
+            
+            $.ajax({
+                url: '/api/reviews/' + productId,
+                method: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify({ reviewText: commentText }),
+                success: function(res) {
+                    $('#comment-input').val('');
+                    $('#comment-message').css('color', 'green').text('Bình luận thành công!');
+                    loadComments();
+                    setTimeout(() => $('#comment-message').text(''), 3000);
+                },
+                error: function(xhr) {
+                    if (xhr.status === 401) {
+                        $('#comment-message').css('color', 'red').text('Bạn cần đăng nhập để bình luận.');
+                    } else {
+                        $('#comment-message').css('color', 'red').text('Gửi bình luận thất bại! Vui lòng thử lại.');
+                    }
+                }
+            });
+        });
+
+        // Khởi tạo khi trang load
+        $(document).ready(function() {
+            fetchCurrentUser().always(function() {
+                loadComments();
+            });
+        });
+    </script>
+</body>

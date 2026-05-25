@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Bình luận Đơn giản</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <h1>Test Chức năng Bình luận</h1>
+    
+    <h2>1. Lấy bình luận cho sản phẩm ID = 1</h2>
+    <button onclick="loadReviews()">Tải bình luận</button>
+    <div id="result"></div>
+    
+    <script>
+        function loadReviews() {
+            $.ajax({
+                url: '/api/reviews/product/1',
+                type: 'GET',
+                success: function(reviews) {
+                    let html = '<h3>Bình luận:</h3>';
+                    if (reviews.length === 0) {
+                        html += '<p>Chưa có bình luận nào</p>';
+                    } else {
+                        reviews.forEach(function(review) {
+                            html += `
+                                <div style="border: 1px solid #ccc; padding: 10px; margin: 10px 0;">
+                                    <strong>${review.reviewerName}</strong> - ${review.reviewDate}<br>
+                                    ${review.reviewText}
+                                </div>
+                            `;
+                        });
+                    }
+                    document.getElementById('result').innerHTML = html;
+                },
+                error: function(xhr) {
+                    document.getElementById('result').innerHTML = '<p style="color: red;">Lỗi: ' + xhr.responseText + '</p>';
+                }
+            });
+        }
+        
+        // Tự động tải bình luận khi trang load
+        $(document).ready(function() {
+            loadReviews();
+        });
+    </script>
+</body>
+</html> 

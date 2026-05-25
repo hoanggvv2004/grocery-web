@@ -1,0 +1,96 @@
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #f8d7da;
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    background: white;
+    padding: 20px 30px 40px;
+    border-radius: 20px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    width: 90%;
+    max-width: 360px;
+    position: relative;
+}
+
+.input-container {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #333;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+.btn {
+    background-color: #ec211f;
+    color: white;
+    padding: 12px;
+    width: 100%;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.btn:hover {
+    background-color: #c51c1a;
+}
+
+.register {
+    margin-top: 15px;
+}
+
+.register a {
+    color: #ec211f;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.logo img {
+    width: 80px;
+    margin-bottom: 10px;
+}
+
+.home-logo {
+    position: absolute;
+    width: 35px;
+    height: 35px;
+    top: 20px;
+    right: 20px;
+    cursor: pointer;
+}
+
+/* Mobile optimization */
+@media screen and (max-width: 400px) {
+    .container {
+        padding: 15px;
+        width: 95%;
+    }
+
+    .btn {
+        font-size: 14px;
+    }
+
+    input {
+        padding: 8px;
+    }
+}
